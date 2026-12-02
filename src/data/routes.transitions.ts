@@ -2,36 +2,95 @@
  * Gemsitions docs routes under `/transitions/...`.
  * Keep page imports here so system routes stay in `routes.ts`.
  */
-import type { ComponentType } from "react";
-import { GettingStartedPage } from "../pages/transitions/GettingStartedPage.tsx";
-import { AnimatedNumberApiPage } from "../pages/transitions/content/AnimatedNumber/AnimatedNumberApiPage.tsx";
-import { AnimatedNumberPage } from "../pages/transitions/content/AnimatedNumber/AnimatedNumberPage.tsx";
-import { TextMorphApiPage } from "../pages/transitions/content/TextMorph/TextMorphApiPage.tsx";
-import { TextMorphPage } from "../pages/transitions/content/TextMorph/TextMorphPage.tsx";
-import { AutoAnimateContainerApiPage } from "../pages/transitions/morphing-layout/AutoAnimateContainer/AutoAnimateContainerApiPage.tsx";
-import { AutoAnimateContainerPage } from "../pages/transitions/morphing-layout/AutoAnimateContainer/AutoAnimateContainerPage.tsx";
-import { SharedLayoutApiPage } from "../pages/transitions/morphing-layout/SharedLayout/SharedLayoutApiPage.tsx";
-import { SharedLayoutPage } from "../pages/transitions/morphing-layout/SharedLayout/SharedLayoutPage.tsx";
-import { CollapseTransitionApiPage } from "../pages/transitions/mount-unmount/CollapseTransition/CollapseTransitionApiPage.tsx";
-import { CollapseTransitionPage } from "../pages/transitions/mount-unmount/CollapseTransition/CollapseTransitionPage.tsx";
-import { FadeTransitionApiPage } from "../pages/transitions/mount-unmount/FadeTransition/FadeTransitionApiPage.tsx";
-import { FadeTransitionPage } from "../pages/transitions/mount-unmount/FadeTransition/FadeTransitionPage.tsx";
-import { ScaleTransitionApiPage } from "../pages/transitions/mount-unmount/ScaleTransition/ScaleTransitionApiPage.tsx";
-import { ScaleTransitionPage } from "../pages/transitions/mount-unmount/ScaleTransition/ScaleTransitionPage.tsx";
-import { SlideTransitionApiPage } from "../pages/transitions/mount-unmount/SlideTransition/SlideTransitionApiPage.tsx";
-import { SlideTransitionPage } from "../pages/transitions/mount-unmount/SlideTransition/SlideTransitionPage.tsx";
-import { CrossFadeViewApiPage } from "../pages/transitions/views-layouts/CrossFadeView/CrossFadeViewApiPage.tsx";
-import { CrossFadeViewPage } from "../pages/transitions/views-layouts/CrossFadeView/CrossFadeViewPage.tsx";
-import { PushStackApiPage } from "../pages/transitions/views-layouts/PushStack/PushStackApiPage.tsx";
-import { PushStackPage } from "../pages/transitions/views-layouts/PushStack/PushStackPage.tsx";
-import { ViewTransitionApiPage } from "../pages/transitions/views-layouts/ViewTransition/ViewTransitionApiPage.tsx";
-import { ViewTransitionPage } from "../pages/transitions/views-layouts/ViewTransition/ViewTransitionPage.tsx";
-import { FlipListApiPage } from "../pages/transitions/lists-sequences/FlipList/FlipListApiPage.tsx";
-import { FlipListPage } from "../pages/transitions/lists-sequences/FlipList/FlipListPage.tsx";
-import { StaggerGroupApiPage } from "../pages/transitions/lists-sequences/StaggerGroup/StaggerGroupApiPage.tsx";
-import { StaggerGroupPage } from "../pages/transitions/lists-sequences/StaggerGroup/StaggerGroupPage.tsx";
-import { SwipeToDismissApiPage } from "../pages/transitions/lists-sequences/SwipeToDismiss/SwipeToDismissApiPage.tsx";
-import { SwipeToDismissPage } from "../pages/transitions/lists-sequences/SwipeToDismiss/SwipeToDismissPage.tsx";
+import { lazy, type ComponentType } from "react";
+
+const GettingStartedPage = lazy(() =>
+  import("../pages/transitions/GettingStartedPage.tsx").then((m) => ({ default: m.GettingStartedPage })),
+);
+const AnimatedNumberApiPage = lazy(() =>
+  import("../pages/transitions/content/AnimatedNumber/AnimatedNumberApiPage.tsx").then((m) => ({ default: m.AnimatedNumberApiPage })),
+);
+const AnimatedNumberPage = lazy(() =>
+  import("../pages/transitions/content/AnimatedNumber/AnimatedNumberPage.tsx").then((m) => ({ default: m.AnimatedNumberPage })),
+);
+const TextMorphApiPage = lazy(() =>
+  import("../pages/transitions/content/TextMorph/TextMorphApiPage.tsx").then((m) => ({ default: m.TextMorphApiPage })),
+);
+const TextMorphPage = lazy(() =>
+  import("../pages/transitions/content/TextMorph/TextMorphPage.tsx").then((m) => ({ default: m.TextMorphPage })),
+);
+const AutoAnimateContainerApiPage = lazy(() =>
+  import("../pages/transitions/morphing-layout/AutoAnimateContainer/AutoAnimateContainerApiPage.tsx").then((m) => ({ default: m.AutoAnimateContainerApiPage })),
+);
+const AutoAnimateContainerPage = lazy(() =>
+  import("../pages/transitions/morphing-layout/AutoAnimateContainer/AutoAnimateContainerPage.tsx").then((m) => ({ default: m.AutoAnimateContainerPage })),
+);
+const SharedLayoutApiPage = lazy(() =>
+  import("../pages/transitions/morphing-layout/SharedLayout/SharedLayoutApiPage.tsx").then((m) => ({ default: m.SharedLayoutApiPage })),
+);
+const SharedLayoutPage = lazy(() =>
+  import("../pages/transitions/morphing-layout/SharedLayout/SharedLayoutPage.tsx").then((m) => ({ default: m.SharedLayoutPage })),
+);
+const CollapseTransitionApiPage = lazy(() =>
+  import("../pages/transitions/mount-unmount/CollapseTransition/CollapseTransitionApiPage.tsx").then((m) => ({ default: m.CollapseTransitionApiPage })),
+);
+const CollapseTransitionPage = lazy(() =>
+  import("../pages/transitions/mount-unmount/CollapseTransition/CollapseTransitionPage.tsx").then((m) => ({ default: m.CollapseTransitionPage })),
+);
+const FadeTransitionApiPage = lazy(() =>
+  import("../pages/transitions/mount-unmount/FadeTransition/FadeTransitionApiPage.tsx").then((m) => ({ default: m.FadeTransitionApiPage })),
+);
+const FadeTransitionPage = lazy(() =>
+  import("../pages/transitions/mount-unmount/FadeTransition/FadeTransitionPage.tsx").then((m) => ({ default: m.FadeTransitionPage })),
+);
+const ScaleTransitionApiPage = lazy(() =>
+  import("../pages/transitions/mount-unmount/ScaleTransition/ScaleTransitionApiPage.tsx").then((m) => ({ default: m.ScaleTransitionApiPage })),
+);
+const ScaleTransitionPage = lazy(() =>
+  import("../pages/transitions/mount-unmount/ScaleTransition/ScaleTransitionPage.tsx").then((m) => ({ default: m.ScaleTransitionPage })),
+);
+const SlideTransitionApiPage = lazy(() =>
+  import("../pages/transitions/mount-unmount/SlideTransition/SlideTransitionApiPage.tsx").then((m) => ({ default: m.SlideTransitionApiPage })),
+);
+const SlideTransitionPage = lazy(() =>
+  import("../pages/transitions/mount-unmount/SlideTransition/SlideTransitionPage.tsx").then((m) => ({ default: m.SlideTransitionPage })),
+);
+const CrossFadeViewApiPage = lazy(() =>
+  import("../pages/transitions/views-layouts/CrossFadeView/CrossFadeViewApiPage.tsx").then((m) => ({ default: m.CrossFadeViewApiPage })),
+);
+const CrossFadeViewPage = lazy(() =>
+  import("../pages/transitions/views-layouts/CrossFadeView/CrossFadeViewPage.tsx").then((m) => ({ default: m.CrossFadeViewPage })),
+);
+const PushStackApiPage = lazy(() =>
+  import("../pages/transitions/views-layouts/PushStack/PushStackApiPage.tsx").then((m) => ({ default: m.PushStackApiPage })),
+);
+const PushStackPage = lazy(() =>
+  import("../pages/transitions/views-layouts/PushStack/PushStackPage.tsx").then((m) => ({ default: m.PushStackPage })),
+);
+const ViewTransitionApiPage = lazy(() =>
+  import("../pages/transitions/views-layouts/ViewTransition/ViewTransitionApiPage.tsx").then((m) => ({ default: m.ViewTransitionApiPage })),
+);
+const ViewTransitionPage = lazy(() =>
+  import("../pages/transitions/views-layouts/ViewTransition/ViewTransitionPage.tsx").then((m) => ({ default: m.ViewTransitionPage })),
+);
+const FlipListApiPage = lazy(() =>
+  import("../pages/transitions/lists-sequences/FlipList/FlipListApiPage.tsx").then((m) => ({ default: m.FlipListApiPage })),
+);
+const FlipListPage = lazy(() =>
+  import("../pages/transitions/lists-sequences/FlipList/FlipListPage.tsx").then((m) => ({ default: m.FlipListPage })),
+);
+const StaggerGroupApiPage = lazy(() =>
+  import("../pages/transitions/lists-sequences/StaggerGroup/StaggerGroupApiPage.tsx").then((m) => ({ default: m.StaggerGroupApiPage })),
+);
+const StaggerGroupPage = lazy(() =>
+  import("../pages/transitions/lists-sequences/StaggerGroup/StaggerGroupPage.tsx").then((m) => ({ default: m.StaggerGroupPage })),
+);
+const SwipeToDismissApiPage = lazy(() =>
+  import("../pages/transitions/lists-sequences/SwipeToDismiss/SwipeToDismissApiPage.tsx").then((m) => ({ default: m.SwipeToDismissApiPage })),
+);
+const SwipeToDismissPage = lazy(() =>
+  import("../pages/transitions/lists-sequences/SwipeToDismiss/SwipeToDismissPage.tsx").then((m) => ({ default: m.SwipeToDismissPage })),
+);
 
 type PageRoute = { path: string; Page: ComponentType };
 type ComponentPageRoute = PageRoute & { ApiPage: ComponentType };

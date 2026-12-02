@@ -2,71 +2,200 @@
  * Gemffects docs routes under `/effects/...`.
  * Keep page imports here so system routes stay in `routes.ts`.
  */
-import type { ComponentType } from "react";
-import { GettingStartedPage } from "../pages/effects/GettingStartedPage.tsx";
-import { DurationPage } from "../pages/effects/foundations/duration/DurationPage.tsx";
-import { EasingPage } from "../pages/effects/foundations/easing/EasingPage.tsx";
-import { IntensityPage } from "../pages/effects/foundations/intensity/IntensityPage.tsx";
-import { ParticlesApiPage } from "../pages/effects/foundations/particles/ParticlesApiPage.tsx";
-import { ParticlesPage } from "../pages/effects/foundations/particles/ParticlesPage.tsx";
-import { BorderBeamApiPage } from "../pages/effects/light/BorderBeam/BorderBeamApiPage.tsx";
-import { BorderBeamPage } from "../pages/effects/light/BorderBeam/BorderBeamPage.tsx";
-import { FlashApiPage } from "../pages/effects/light/Flash/FlashApiPage.tsx";
-import { FlashPage } from "../pages/effects/light/Flash/FlashPage.tsx";
-import { GlowApiPage } from "../pages/effects/light/Glow/GlowApiPage.tsx";
-import { GlowPage } from "../pages/effects/light/Glow/GlowPage.tsx";
-import { SpotlightApiPage } from "../pages/effects/light/Spotlight/SpotlightApiPage.tsx";
-import { SpotlightPage } from "../pages/effects/light/Spotlight/SpotlightPage.tsx";
-import { FloatApiPage } from "../pages/effects/motion/Float/FloatApiPage.tsx";
-import { FloatPage } from "../pages/effects/motion/Float/FloatPage.tsx";
-import { MagneticApiPage } from "../pages/effects/motion/Magnetic/MagneticApiPage.tsx";
-import { MagneticPage } from "../pages/effects/motion/Magnetic/MagneticPage.tsx";
-import { PulseScaleApiPage } from "../pages/effects/motion/PulseScale/PulseScaleApiPage.tsx";
-import { PulseScalePage } from "../pages/effects/motion/PulseScale/PulseScalePage.tsx";
-import { Tilt3DApiPage } from "../pages/effects/motion/Tilt3D/Tilt3DApiPage.tsx";
-import { Tilt3DPage } from "../pages/effects/motion/Tilt3D/Tilt3DPage.tsx";
-import { VortexApiPage } from "../pages/effects/motion/Vortex/VortexApiPage.tsx";
-import { VortexPage } from "../pages/effects/motion/Vortex/VortexPage.tsx";
-import { ZoomApiPage } from "../pages/effects/motion/Zoom/ZoomApiPage.tsx";
-import { ZoomPage } from "../pages/effects/motion/Zoom/ZoomPage.tsx";
-import { BlurUnveilApiPage } from "../pages/effects/style/BlurUnveil/BlurUnveilApiPage.tsx";
-import { BlurUnveilPage } from "../pages/effects/style/BlurUnveil/BlurUnveilPage.tsx";
-import { FlickerApiPage } from "../pages/effects/style/Flicker/FlickerApiPage.tsx";
-import { FlickerPage } from "../pages/effects/style/Flicker/FlickerPage.tsx";
-import { GlassmorphismApiPage } from "../pages/effects/style/Glassmorphism/GlassmorphismApiPage.tsx";
-import { GlassmorphismPage } from "../pages/effects/style/Glassmorphism/GlassmorphismPage.tsx";
-import { GlitchApiPage } from "../pages/effects/style/Glitch/GlitchApiPage.tsx";
-import { GlitchPage } from "../pages/effects/style/Glitch/GlitchPage.tsx";
-import { HoloFoilApiPage } from "../pages/effects/style/HoloFoil/HoloFoilApiPage.tsx";
-import { HoloFoilPage } from "../pages/effects/style/HoloFoil/HoloFoilPage.tsx";
-import { MarqueeApiPage } from "../pages/effects/style/Marquee/MarqueeApiPage.tsx";
-import { MarqueePage } from "../pages/effects/style/Marquee/MarqueePage.tsx";
-import { NoiseApiPage } from "../pages/effects/style/Noise/NoiseApiPage.tsx";
-import { NoisePage } from "../pages/effects/style/Noise/NoisePage.tsx";
-import { ScrambleTextApiPage } from "../pages/effects/style/ScrambleText/ScrambleTextApiPage.tsx";
-import { ScrambleTextPage } from "../pages/effects/style/ScrambleText/ScrambleTextPage.tsx";
-import { GradientBorderApiPage } from "../pages/effects/gradients/GradientBorder/GradientBorderApiPage.tsx";
-import { GradientBorderPage } from "../pages/effects/gradients/GradientBorder/GradientBorderPage.tsx";
-import { GradientGlossyApiPage } from "../pages/effects/gradients/GradientGlossy/GradientGlossyApiPage.tsx";
-import { GradientGlossyPage } from "../pages/effects/gradients/GradientGlossy/GradientGlossyPage.tsx";
-import { GradientMeshApiPage } from "../pages/effects/gradients/GradientMesh/GradientMeshApiPage.tsx";
-import { GradientMeshPage } from "../pages/effects/gradients/GradientMesh/GradientMeshPage.tsx";
-import { GradientTextApiPage } from "../pages/effects/gradients/GradientText/GradientTextApiPage.tsx";
-import { GradientTextPage } from "../pages/effects/gradients/GradientText/GradientTextPage.tsx";
-import { MeteorsApiPage } from "../pages/effects/particles/Meteors/MeteorsApiPage.tsx";
-import { MeteorsPage } from "../pages/effects/particles/Meteors/MeteorsPage.tsx";
-import { ParticleBurstApiPage } from "../pages/effects/particles/ParticleBurst/ParticleBurstApiPage.tsx";
-import { ParticleBurstPage } from "../pages/effects/particles/ParticleBurst/ParticleBurstPage.tsx";
-import { ParticleRainApiPage } from "../pages/effects/particles/ParticleRain/ParticleRainApiPage.tsx";
-import { ParticleRainPage } from "../pages/effects/particles/ParticleRain/ParticleRainPage.tsx";
-import { RipApiPage } from "../pages/effects/particles/Rip/RipApiPage.tsx";
-import { RipPage } from "../pages/effects/particles/Rip/RipPage.tsx";
-import { RipZoneApiPage } from "../pages/effects/particles/RipZone/RipZoneApiPage.tsx";
-import { RipZonePage } from "../pages/effects/particles/RipZone/RipZonePage.tsx";
-import { RippleApiPage } from "../pages/effects/particles/Ripple/RippleApiPage.tsx";
-import { RipplePage } from "../pages/effects/particles/Ripple/RipplePage.tsx";
-import { UnlockApiPage } from "../pages/effects/particles/Unlock/UnlockApiPage.tsx";
-import { UnlockPage } from "../pages/effects/particles/Unlock/UnlockPage.tsx";
+import { lazy, type ComponentType } from "react";
+
+const GettingStartedPage = lazy(() =>
+  import("../pages/effects/GettingStartedPage.tsx").then((m) => ({ default: m.GettingStartedPage })),
+);
+const DurationPage = lazy(() =>
+  import("../pages/effects/foundations/duration/DurationPage.tsx").then((m) => ({ default: m.DurationPage })),
+);
+const EasingPage = lazy(() =>
+  import("../pages/effects/foundations/easing/EasingPage.tsx").then((m) => ({ default: m.EasingPage })),
+);
+const IntensityPage = lazy(() =>
+  import("../pages/effects/foundations/intensity/IntensityPage.tsx").then((m) => ({ default: m.IntensityPage })),
+);
+const ParticlesApiPage = lazy(() =>
+  import("../pages/effects/foundations/particles/ParticlesApiPage.tsx").then((m) => ({ default: m.ParticlesApiPage })),
+);
+const ParticlesPage = lazy(() =>
+  import("../pages/effects/foundations/particles/ParticlesPage.tsx").then((m) => ({ default: m.ParticlesPage })),
+);
+const BorderBeamApiPage = lazy(() =>
+  import("../pages/effects/light/BorderBeam/BorderBeamApiPage.tsx").then((m) => ({ default: m.BorderBeamApiPage })),
+);
+const BorderBeamPage = lazy(() =>
+  import("../pages/effects/light/BorderBeam/BorderBeamPage.tsx").then((m) => ({ default: m.BorderBeamPage })),
+);
+const FlashApiPage = lazy(() =>
+  import("../pages/effects/light/Flash/FlashApiPage.tsx").then((m) => ({ default: m.FlashApiPage })),
+);
+const FlashPage = lazy(() =>
+  import("../pages/effects/light/Flash/FlashPage.tsx").then((m) => ({ default: m.FlashPage })),
+);
+const GlowApiPage = lazy(() =>
+  import("../pages/effects/light/Glow/GlowApiPage.tsx").then((m) => ({ default: m.GlowApiPage })),
+);
+const GlowPage = lazy(() =>
+  import("../pages/effects/light/Glow/GlowPage.tsx").then((m) => ({ default: m.GlowPage })),
+);
+const SpotlightApiPage = lazy(() =>
+  import("../pages/effects/light/Spotlight/SpotlightApiPage.tsx").then((m) => ({ default: m.SpotlightApiPage })),
+);
+const SpotlightPage = lazy(() =>
+  import("../pages/effects/light/Spotlight/SpotlightPage.tsx").then((m) => ({ default: m.SpotlightPage })),
+);
+const FloatApiPage = lazy(() =>
+  import("../pages/effects/motion/Float/FloatApiPage.tsx").then((m) => ({ default: m.FloatApiPage })),
+);
+const FloatPage = lazy(() =>
+  import("../pages/effects/motion/Float/FloatPage.tsx").then((m) => ({ default: m.FloatPage })),
+);
+const MagneticApiPage = lazy(() =>
+  import("../pages/effects/motion/Magnetic/MagneticApiPage.tsx").then((m) => ({ default: m.MagneticApiPage })),
+);
+const MagneticPage = lazy(() =>
+  import("../pages/effects/motion/Magnetic/MagneticPage.tsx").then((m) => ({ default: m.MagneticPage })),
+);
+const PulseScaleApiPage = lazy(() =>
+  import("../pages/effects/motion/PulseScale/PulseScaleApiPage.tsx").then((m) => ({ default: m.PulseScaleApiPage })),
+);
+const PulseScalePage = lazy(() =>
+  import("../pages/effects/motion/PulseScale/PulseScalePage.tsx").then((m) => ({ default: m.PulseScalePage })),
+);
+const Tilt3DApiPage = lazy(() =>
+  import("../pages/effects/motion/Tilt3D/Tilt3DApiPage.tsx").then((m) => ({ default: m.Tilt3DApiPage })),
+);
+const Tilt3DPage = lazy(() =>
+  import("../pages/effects/motion/Tilt3D/Tilt3DPage.tsx").then((m) => ({ default: m.Tilt3DPage })),
+);
+const VortexApiPage = lazy(() =>
+  import("../pages/effects/motion/Vortex/VortexApiPage.tsx").then((m) => ({ default: m.VortexApiPage })),
+);
+const VortexPage = lazy(() =>
+  import("../pages/effects/motion/Vortex/VortexPage.tsx").then((m) => ({ default: m.VortexPage })),
+);
+const ZoomApiPage = lazy(() =>
+  import("../pages/effects/motion/Zoom/ZoomApiPage.tsx").then((m) => ({ default: m.ZoomApiPage })),
+);
+const ZoomPage = lazy(() =>
+  import("../pages/effects/motion/Zoom/ZoomPage.tsx").then((m) => ({ default: m.ZoomPage })),
+);
+const BlurUnveilApiPage = lazy(() =>
+  import("../pages/effects/style/BlurUnveil/BlurUnveilApiPage.tsx").then((m) => ({ default: m.BlurUnveilApiPage })),
+);
+const BlurUnveilPage = lazy(() =>
+  import("../pages/effects/style/BlurUnveil/BlurUnveilPage.tsx").then((m) => ({ default: m.BlurUnveilPage })),
+);
+const FlickerApiPage = lazy(() =>
+  import("../pages/effects/style/Flicker/FlickerApiPage.tsx").then((m) => ({ default: m.FlickerApiPage })),
+);
+const FlickerPage = lazy(() =>
+  import("../pages/effects/style/Flicker/FlickerPage.tsx").then((m) => ({ default: m.FlickerPage })),
+);
+const GlassmorphismApiPage = lazy(() =>
+  import("../pages/effects/style/Glassmorphism/GlassmorphismApiPage.tsx").then((m) => ({ default: m.GlassmorphismApiPage })),
+);
+const GlassmorphismPage = lazy(() =>
+  import("../pages/effects/style/Glassmorphism/GlassmorphismPage.tsx").then((m) => ({ default: m.GlassmorphismPage })),
+);
+const GlitchApiPage = lazy(() =>
+  import("../pages/effects/style/Glitch/GlitchApiPage.tsx").then((m) => ({ default: m.GlitchApiPage })),
+);
+const GlitchPage = lazy(() =>
+  import("../pages/effects/style/Glitch/GlitchPage.tsx").then((m) => ({ default: m.GlitchPage })),
+);
+const HoloFoilApiPage = lazy(() =>
+  import("../pages/effects/style/HoloFoil/HoloFoilApiPage.tsx").then((m) => ({ default: m.HoloFoilApiPage })),
+);
+const HoloFoilPage = lazy(() =>
+  import("../pages/effects/style/HoloFoil/HoloFoilPage.tsx").then((m) => ({ default: m.HoloFoilPage })),
+);
+const MarqueeApiPage = lazy(() =>
+  import("../pages/effects/style/Marquee/MarqueeApiPage.tsx").then((m) => ({ default: m.MarqueeApiPage })),
+);
+const MarqueePage = lazy(() =>
+  import("../pages/effects/style/Marquee/MarqueePage.tsx").then((m) => ({ default: m.MarqueePage })),
+);
+const NoiseApiPage = lazy(() =>
+  import("../pages/effects/style/Noise/NoiseApiPage.tsx").then((m) => ({ default: m.NoiseApiPage })),
+);
+const NoisePage = lazy(() =>
+  import("../pages/effects/style/Noise/NoisePage.tsx").then((m) => ({ default: m.NoisePage })),
+);
+const ScrambleTextApiPage = lazy(() =>
+  import("../pages/effects/style/ScrambleText/ScrambleTextApiPage.tsx").then((m) => ({ default: m.ScrambleTextApiPage })),
+);
+const ScrambleTextPage = lazy(() =>
+  import("../pages/effects/style/ScrambleText/ScrambleTextPage.tsx").then((m) => ({ default: m.ScrambleTextPage })),
+);
+const GradientBorderApiPage = lazy(() =>
+  import("../pages/effects/gradients/GradientBorder/GradientBorderApiPage.tsx").then((m) => ({ default: m.GradientBorderApiPage })),
+);
+const GradientBorderPage = lazy(() =>
+  import("../pages/effects/gradients/GradientBorder/GradientBorderPage.tsx").then((m) => ({ default: m.GradientBorderPage })),
+);
+const GradientGlossyApiPage = lazy(() =>
+  import("../pages/effects/gradients/GradientGlossy/GradientGlossyApiPage.tsx").then((m) => ({ default: m.GradientGlossyApiPage })),
+);
+const GradientGlossyPage = lazy(() =>
+  import("../pages/effects/gradients/GradientGlossy/GradientGlossyPage.tsx").then((m) => ({ default: m.GradientGlossyPage })),
+);
+const GradientMeshApiPage = lazy(() =>
+  import("../pages/effects/gradients/GradientMesh/GradientMeshApiPage.tsx").then((m) => ({ default: m.GradientMeshApiPage })),
+);
+const GradientMeshPage = lazy(() =>
+  import("../pages/effects/gradients/GradientMesh/GradientMeshPage.tsx").then((m) => ({ default: m.GradientMeshPage })),
+);
+const GradientTextApiPage = lazy(() =>
+  import("../pages/effects/gradients/GradientText/GradientTextApiPage.tsx").then((m) => ({ default: m.GradientTextApiPage })),
+);
+const GradientTextPage = lazy(() =>
+  import("../pages/effects/gradients/GradientText/GradientTextPage.tsx").then((m) => ({ default: m.GradientTextPage })),
+);
+const MeteorsApiPage = lazy(() =>
+  import("../pages/effects/particles/Meteors/MeteorsApiPage.tsx").then((m) => ({ default: m.MeteorsApiPage })),
+);
+const MeteorsPage = lazy(() =>
+  import("../pages/effects/particles/Meteors/MeteorsPage.tsx").then((m) => ({ default: m.MeteorsPage })),
+);
+const ParticleBurstApiPage = lazy(() =>
+  import("../pages/effects/particles/ParticleBurst/ParticleBurstApiPage.tsx").then((m) => ({ default: m.ParticleBurstApiPage })),
+);
+const ParticleBurstPage = lazy(() =>
+  import("../pages/effects/particles/ParticleBurst/ParticleBurstPage.tsx").then((m) => ({ default: m.ParticleBurstPage })),
+);
+const ParticleRainApiPage = lazy(() =>
+  import("../pages/effects/particles/ParticleRain/ParticleRainApiPage.tsx").then((m) => ({ default: m.ParticleRainApiPage })),
+);
+const ParticleRainPage = lazy(() =>
+  import("../pages/effects/particles/ParticleRain/ParticleRainPage.tsx").then((m) => ({ default: m.ParticleRainPage })),
+);
+const RipApiPage = lazy(() =>
+  import("../pages/effects/particles/Rip/RipApiPage.tsx").then((m) => ({ default: m.RipApiPage })),
+);
+const RipPage = lazy(() =>
+  import("../pages/effects/particles/Rip/RipPage.tsx").then((m) => ({ default: m.RipPage })),
+);
+const RipZoneApiPage = lazy(() =>
+  import("../pages/effects/particles/RipZone/RipZoneApiPage.tsx").then((m) => ({ default: m.RipZoneApiPage })),
+);
+const RipZonePage = lazy(() =>
+  import("../pages/effects/particles/RipZone/RipZonePage.tsx").then((m) => ({ default: m.RipZonePage })),
+);
+const RippleApiPage = lazy(() =>
+  import("../pages/effects/particles/Ripple/RippleApiPage.tsx").then((m) => ({ default: m.RippleApiPage })),
+);
+const RipplePage = lazy(() =>
+  import("../pages/effects/particles/Ripple/RipplePage.tsx").then((m) => ({ default: m.RipplePage })),
+);
+const UnlockApiPage = lazy(() =>
+  import("../pages/effects/particles/Unlock/UnlockApiPage.tsx").then((m) => ({ default: m.UnlockApiPage })),
+);
+const UnlockPage = lazy(() =>
+  import("../pages/effects/particles/Unlock/UnlockPage.tsx").then((m) => ({ default: m.UnlockPage })),
+);
 
 type PageRoute = { path: string; Page: ComponentType };
 type ComponentPageRoute = PageRoute & { ApiPage: ComponentType };

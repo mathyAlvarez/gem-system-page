@@ -212,6 +212,11 @@ for (const [lang, flat] of [
 writeFileSync(join(exportDir, "manifest.json"), `${JSON.stringify(manifest, null, 2)}\n`);
 writeFileSync(join(localesDir, "key-map.json"), `${JSON.stringify(keyMap, null, 2)}\n`);
 
+const namespaceList = [
+  ...new Set(Object.keys(keyMap).map((ref) => ref.slice(0, ref.indexOf(":")))),
+].sort((a, b) => a.localeCompare(b));
+writeFileSync(join(localesDir, "namespaces.json"), `${JSON.stringify(namespaceList, null, 2)}\n`);
+
 const inflated = inflate(esFlat, keyMap);
 console.log(
   `ok: ${Object.keys(esFlat).length} flat keys, ${Object.keys(inflated).length} namespaces`,

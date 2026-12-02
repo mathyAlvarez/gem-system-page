@@ -118,13 +118,13 @@ async function publicI18nFetch<T>(path: string): Promise<{
   };
 }
 
-/** Idiomas del proyecto ligado a la API key. */
+/** Languages for the project bound to the API key. */
 export async function fetchProjectLanguages(): Promise<ProjectLanguage[]> {
   const { data } = await publicI18nFetch<ProjectLanguage[]>("/languages");
   return Array.isArray(data) ? data : [];
 }
 
-/** Traducciones flat (`element.site`) del locale. */
+/** Flat translations (`element.site`) for the locale. */
 export async function fetchProjectTranslations(lang: string): Promise<TranslationMapFlat> {
   const locale = lang.trim();
   if (!locale) throw new Error("locale vacío");

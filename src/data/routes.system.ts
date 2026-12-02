@@ -2,138 +2,401 @@
  * Gem System docs routes under `/system/...`.
  * Keep page imports here so effects/transitions stay in their own modules.
  */
-import type { ComponentType } from "react";
-import { GettingStartedPage } from "../pages/system/GettingStartedPage.tsx";
-import { OverrideStylesPage } from "../pages/system/override-styles/OverrideStylesPage.tsx";
-import { TailwindOverridesPage } from "../pages/system/override-styles/tailwind/TailwindOverridesPage.tsx";
-import { CvaOverridesPage } from "../pages/system/override-styles/cva/CvaOverridesPage.tsx";
-import { CssVariablesPage } from "../pages/system/override-styles/css-variables/CssVariablesPage.tsx";
-import { TypographyPage } from "../pages/system/foundations/typography/TypographyPage.tsx";
-import { TokensPage } from "../pages/system/foundations/tokens/TokensPage.tsx";
-import { IconsPage } from "../pages/system/foundations/icons/IconsPage.tsx";
-import { RadiiPage } from "../pages/system/foundations/radii/RadiiPage.tsx";
-import { ShadowsPage } from "../pages/system/foundations/shadows/ShadowsPage.tsx";
-import { SpacingPage } from "../pages/system/foundations/spacing/SpacingPage.tsx";
-import { ButtonPage } from "../pages/system/components/Button/ButtonPage.tsx";
-import { ButtonApiPage } from "../pages/system/components/Button/ButtonApiPage.tsx";
-import { CheckboxPage } from "../pages/system/components/Checkbox/CheckboxPage.tsx";
-import { CheckboxApiPage } from "../pages/system/components/Checkbox/CheckboxApiPage.tsx";
-import { ComboboxPage } from "../pages/system/components/Combobox/ComboboxPage.tsx";
-import { ComboboxApiPage } from "../pages/system/components/Combobox/ComboboxApiPage.tsx";
-import { DatePickerPage } from "../pages/system/components/DatePicker/DatePickerPage.tsx";
-import { DatePickerApiPage } from "../pages/system/components/DatePicker/DatePickerApiPage.tsx";
-import { FileUploaderPage } from "../pages/system/components/FileUploader/FileUploaderPage.tsx";
-import { FileUploaderApiPage } from "../pages/system/components/FileUploader/FileUploaderApiPage.tsx";
-import { InputMaskPage } from "../pages/system/components/InputMask/InputMaskPage.tsx";
-import { InputMaskApiPage } from "../pages/system/components/InputMask/InputMaskApiPage.tsx";
-import { InputNumberPage } from "../pages/system/components/InputNumber/InputNumberPage.tsx";
-import { InputNumberApiPage } from "../pages/system/components/InputNumber/InputNumberApiPage.tsx";
-import { InputPasswordPage } from "../pages/system/components/InputPassword/InputPasswordPage.tsx";
-import { InputPasswordApiPage } from "../pages/system/components/InputPassword/InputPasswordApiPage.tsx";
-import { InputSearchPage } from "../pages/system/components/InputSearch/InputSearchPage.tsx";
-import { InputSearchApiPage } from "../pages/system/components/InputSearch/InputSearchApiPage.tsx";
-import { InputTextPage } from "../pages/system/components/InputText/InputTextPage.tsx";
-import { InputTextApiPage } from "../pages/system/components/InputText/InputTextApiPage.tsx";
-import { OtpInputPage } from "../pages/system/components/OtpInput/OtpInputPage.tsx";
-import { OtpInputApiPage } from "../pages/system/components/OtpInput/OtpInputApiPage.tsx";
-import { RadioPage } from "../pages/system/components/Radio/RadioPage.tsx";
-import { RadioApiPage } from "../pages/system/components/Radio/RadioApiPage.tsx";
-import { RadioGroupPage } from "../pages/system/components/RadioGroup/RadioGroupPage.tsx";
-import { RadioGroupApiPage } from "../pages/system/components/RadioGroup/RadioGroupApiPage.tsx";
-import { SelectPage } from "../pages/system/components/Select/SelectPage.tsx";
-import { SelectApiPage } from "../pages/system/components/Select/SelectApiPage.tsx";
-import { SliderPage } from "../pages/system/components/Slider/SliderPage.tsx";
-import { SliderApiPage } from "../pages/system/components/Slider/SliderApiPage.tsx";
-import { SwitchPage } from "../pages/system/components/Switch/SwitchPage.tsx";
-import { SwitchApiPage } from "../pages/system/components/Switch/SwitchApiPage.tsx";
-import { TextareaPage } from "../pages/system/components/Textarea/TextareaPage.tsx";
-import { TextareaApiPage } from "../pages/system/components/Textarea/TextareaApiPage.tsx";
-import { TooltipPage } from "../pages/system/components/Tooltip/TooltipPage.tsx";
-import { TooltipApiPage } from "../pages/system/components/Tooltip/TooltipApiPage.tsx";
-import { ContainerPage } from "../pages/system/layout/Container/ContainerPage.tsx";
-import { ContainerApiPage } from "../pages/system/layout/Container/ContainerApiPage.tsx";
-import { GridPage } from "../pages/system/layout/Grid/GridPage.tsx";
-import { GridApiPage } from "../pages/system/layout/Grid/GridApiPage.tsx";
-import { FlexPage } from "../pages/system/layout/Flex/FlexPage.tsx";
-import { FlexApiPage } from "../pages/system/layout/Flex/FlexApiPage.tsx";
-import { AspectRatioPage } from "../pages/system/layout/AspectRatio/AspectRatioPage.tsx";
-import { AspectRatioApiPage } from "../pages/system/layout/AspectRatio/AspectRatioApiPage.tsx";
-import { ResizablePanelsPage } from "../pages/system/layout/ResizablePanels/ResizablePanelsPage.tsx";
-import { ResizablePanelsApiPage } from "../pages/system/layout/ResizablePanels/ResizablePanelsApiPage.tsx";
-import { ScrollAreaPage } from "../pages/system/layout/ScrollArea/ScrollAreaPage.tsx";
-import { ScrollAreaApiPage } from "../pages/system/layout/ScrollArea/ScrollAreaApiPage.tsx";
-import { NavbarPage } from "../pages/system/navigation/Navbar/NavbarPage.tsx";
-import { NavbarApiPage } from "../pages/system/navigation/Navbar/NavbarApiPage.tsx";
-import { SidebarPage } from "../pages/system/navigation/Sidebar/SidebarPage.tsx";
-import { SidebarApiPage } from "../pages/system/navigation/Sidebar/SidebarApiPage.tsx";
-import { BreadcrumbsPage } from "../pages/system/navigation/Breadcrumbs/BreadcrumbsPage.tsx";
-import { BreadcrumbsApiPage } from "../pages/system/navigation/Breadcrumbs/BreadcrumbsApiPage.tsx";
-import { TabsPage } from "../pages/system/navigation/Tabs/TabsPage.tsx";
-import { TabsApiPage } from "../pages/system/navigation/Tabs/TabsApiPage.tsx";
-import { PaginationPage } from "../pages/system/navigation/Pagination/PaginationPage.tsx";
-import { PaginationApiPage } from "../pages/system/navigation/Pagination/PaginationApiPage.tsx";
-import { LinkPage } from "../pages/system/navigation/Link/LinkPage.tsx";
-import { LinkApiPage } from "../pages/system/navigation/Link/LinkApiPage.tsx";
-import { DropdownMenuPage } from "../pages/system/navigation/DropdownMenu/DropdownMenuPage.tsx";
-import { DropdownMenuApiPage } from "../pages/system/navigation/DropdownMenu/DropdownMenuApiPage.tsx";
-import { BlockUiPage } from "../pages/system/navigation/BlockUi/BlockUiPage.tsx";
-import { BlockUiApiPage } from "../pages/system/navigation/BlockUi/BlockUiApiPage.tsx";
-import { CommandPalettePage } from "../pages/system/navigation/CommandPalette/CommandPalettePage.tsx";
-import { CommandPaletteApiPage } from "../pages/system/navigation/CommandPalette/CommandPaletteApiPage.tsx";
-import { ContextMenuPage } from "../pages/system/navigation/ContextMenu/ContextMenuPage.tsx";
-import { ContextMenuApiPage } from "../pages/system/navigation/ContextMenu/ContextMenuApiPage.tsx";
-import { FabPage } from "../pages/system/navigation/Fab/FabPage.tsx";
-import { FabApiPage } from "../pages/system/navigation/Fab/FabApiPage.tsx";
-import { StepperPage } from "../pages/system/navigation/Stepper/StepperPage.tsx";
-import { StepperApiPage } from "../pages/system/navigation/Stepper/StepperApiPage.tsx";
-import { ModalPage } from "../pages/system/feedback/Modal/ModalPage.tsx";
-import { ModalApiPage } from "../pages/system/feedback/Modal/ModalApiPage.tsx";
-import { DrawerPage } from "../pages/system/feedback/Drawer/DrawerPage.tsx";
-import { DrawerApiPage } from "../pages/system/feedback/Drawer/DrawerApiPage.tsx";
-import { AlertPage } from "../pages/system/feedback/Alert/AlertPage.tsx";
-import { AlertApiPage } from "../pages/system/feedback/Alert/AlertApiPage.tsx";
-import { BadgePage } from "../pages/system/feedback/Badge/BadgePage.tsx";
-import { BadgeApiPage } from "../pages/system/feedback/Badge/BadgeApiPage.tsx";
-import { CopyToClipboardPage } from "../pages/system/feedback/CopyToClipboard/CopyToClipboardPage.tsx";
-import { CopyToClipboardApiPage } from "../pages/system/feedback/CopyToClipboard/CopyToClipboardApiPage.tsx";
-import { PopconfirmPage } from "../pages/system/feedback/Popconfirm/PopconfirmPage.tsx";
-import { PopconfirmApiPage } from "../pages/system/feedback/Popconfirm/PopconfirmApiPage.tsx";
-import { ProgressBarPage } from "../pages/system/feedback/ProgressBar/ProgressBarPage.tsx";
-import { ProgressBarApiPage } from "../pages/system/feedback/ProgressBar/ProgressBarApiPage.tsx";
-import { SkeletonPage } from "../pages/system/feedback/Skeleton/SkeletonPage.tsx";
-import { SkeletonApiPage } from "../pages/system/feedback/Skeleton/SkeletonApiPage.tsx";
-import { SpinnerPage } from "../pages/system/feedback/Spinner/SpinnerPage.tsx";
-import { SpinnerApiPage } from "../pages/system/feedback/Spinner/SpinnerApiPage.tsx";
-import { ToastPage } from "../pages/system/feedback/Toast/ToastPage.tsx";
-import { ToastApiPage } from "../pages/system/feedback/Toast/ToastApiPage.tsx";
-import { CardPage } from "../pages/system/data-display/Card/CardPage.tsx";
-import { CardApiPage } from "../pages/system/data-display/Card/CardApiPage.tsx";
-import { AccordionPage } from "../pages/system/data-display/Accordion/AccordionPage.tsx";
-import { AccordionApiPage } from "../pages/system/data-display/Accordion/AccordionApiPage.tsx";
-import { AvatarPage } from "../pages/system/data-display/Avatar/AvatarPage.tsx";
-import { AvatarApiPage } from "../pages/system/data-display/Avatar/AvatarApiPage.tsx";
-import { DividerPage } from "../pages/system/data-display/Divider/DividerPage.tsx";
-import { DividerApiPage } from "../pages/system/data-display/Divider/DividerApiPage.tsx";
-import { EmptyStatePage } from "../pages/system/data-display/EmptyState/EmptyStatePage.tsx";
-import { EmptyStateApiPage } from "../pages/system/data-display/EmptyState/EmptyStateApiPage.tsx";
-import { IndicatorPage } from "../pages/system/data-display/Indicator/IndicatorPage.tsx";
-import { IndicatorApiPage } from "../pages/system/data-display/Indicator/IndicatorApiPage.tsx";
-import { ListPage } from "../pages/system/data-display/List/ListPage.tsx";
-import { ListApiPage } from "../pages/system/data-display/List/ListApiPage.tsx";
-import { PropertyListPage } from "../pages/system/data-display/PropertyList/PropertyListPage.tsx";
-import { PropertyListApiPage } from "../pages/system/data-display/PropertyList/PropertyListApiPage.tsx";
-import { ShinePage } from "../pages/system/data-display/Shine/ShinePage.tsx";
-import { ShineApiPage } from "../pages/system/data-display/Shine/ShineApiPage.tsx";
-import { StatisticCardPage } from "../pages/system/data-display/StatisticCard/StatisticCardPage.tsx";
-import { StatisticCardApiPage } from "../pages/system/data-display/StatisticCard/StatisticCardApiPage.tsx";
-import { TablePage } from "../pages/system/data-display/Table/TablePage.tsx";
-import { TableApiPage } from "../pages/system/data-display/Table/TableApiPage.tsx";
-import { TimelinePage } from "../pages/system/data-display/Timeline/TimelinePage.tsx";
-import { TimelineApiPage } from "../pages/system/data-display/Timeline/TimelineApiPage.tsx";
-import { TransitionPage } from "../pages/system/data-display/Transition/TransitionPage.tsx";
-import { TransitionApiPage } from "../pages/system/data-display/Transition/TransitionApiPage.tsx";
-import { TreeViewPage } from "../pages/system/data-display/TreeView/TreeViewPage.tsx";
-import { TreeViewApiPage } from "../pages/system/data-display/TreeView/TreeViewApiPage.tsx";
+import { lazy, type ComponentType } from "react";
+
+const GettingStartedPage = lazy(() =>
+  import("../pages/system/GettingStartedPage.tsx").then((m) => ({ default: m.GettingStartedPage })),
+);
+const OverrideStylesPage = lazy(() =>
+  import("../pages/system/override-styles/OverrideStylesPage.tsx").then((m) => ({ default: m.OverrideStylesPage })),
+);
+const TailwindOverridesPage = lazy(() =>
+  import("../pages/system/override-styles/tailwind/TailwindOverridesPage.tsx").then((m) => ({ default: m.TailwindOverridesPage })),
+);
+const CvaOverridesPage = lazy(() =>
+  import("../pages/system/override-styles/cva/CvaOverridesPage.tsx").then((m) => ({ default: m.CvaOverridesPage })),
+);
+const CssVariablesPage = lazy(() =>
+  import("../pages/system/override-styles/css-variables/CssVariablesPage.tsx").then((m) => ({ default: m.CssVariablesPage })),
+);
+const TypographyPage = lazy(() =>
+  import("../pages/system/foundations/typography/TypographyPage.tsx").then((m) => ({ default: m.TypographyPage })),
+);
+const TokensPage = lazy(() =>
+  import("../pages/system/foundations/tokens/TokensPage.tsx").then((m) => ({ default: m.TokensPage })),
+);
+const IconsPage = lazy(() =>
+  import("../pages/system/foundations/icons/IconsPage.tsx").then((m) => ({ default: m.IconsPage })),
+);
+const RadiiPage = lazy(() =>
+  import("../pages/system/foundations/radii/RadiiPage.tsx").then((m) => ({ default: m.RadiiPage })),
+);
+const ShadowsPage = lazy(() =>
+  import("../pages/system/foundations/shadows/ShadowsPage.tsx").then((m) => ({ default: m.ShadowsPage })),
+);
+const SpacingPage = lazy(() =>
+  import("../pages/system/foundations/spacing/SpacingPage.tsx").then((m) => ({ default: m.SpacingPage })),
+);
+const ButtonPage = lazy(() =>
+  import("../pages/system/components/Button/ButtonPage.tsx").then((m) => ({ default: m.ButtonPage })),
+);
+const ButtonApiPage = lazy(() =>
+  import("../pages/system/components/Button/ButtonApiPage.tsx").then((m) => ({ default: m.ButtonApiPage })),
+);
+const CheckboxPage = lazy(() =>
+  import("../pages/system/components/Checkbox/CheckboxPage.tsx").then((m) => ({ default: m.CheckboxPage })),
+);
+const CheckboxApiPage = lazy(() =>
+  import("../pages/system/components/Checkbox/CheckboxApiPage.tsx").then((m) => ({ default: m.CheckboxApiPage })),
+);
+const ComboboxPage = lazy(() =>
+  import("../pages/system/components/Combobox/ComboboxPage.tsx").then((m) => ({ default: m.ComboboxPage })),
+);
+const ComboboxApiPage = lazy(() =>
+  import("../pages/system/components/Combobox/ComboboxApiPage.tsx").then((m) => ({ default: m.ComboboxApiPage })),
+);
+const DatePickerPage = lazy(() =>
+  import("../pages/system/components/DatePicker/DatePickerPage.tsx").then((m) => ({ default: m.DatePickerPage })),
+);
+const DatePickerApiPage = lazy(() =>
+  import("../pages/system/components/DatePicker/DatePickerApiPage.tsx").then((m) => ({ default: m.DatePickerApiPage })),
+);
+const FileUploaderPage = lazy(() =>
+  import("../pages/system/components/FileUploader/FileUploaderPage.tsx").then((m) => ({ default: m.FileUploaderPage })),
+);
+const FileUploaderApiPage = lazy(() =>
+  import("../pages/system/components/FileUploader/FileUploaderApiPage.tsx").then((m) => ({ default: m.FileUploaderApiPage })),
+);
+const InputMaskPage = lazy(() =>
+  import("../pages/system/components/InputMask/InputMaskPage.tsx").then((m) => ({ default: m.InputMaskPage })),
+);
+const InputMaskApiPage = lazy(() =>
+  import("../pages/system/components/InputMask/InputMaskApiPage.tsx").then((m) => ({ default: m.InputMaskApiPage })),
+);
+const InputNumberPage = lazy(() =>
+  import("../pages/system/components/InputNumber/InputNumberPage.tsx").then((m) => ({ default: m.InputNumberPage })),
+);
+const InputNumberApiPage = lazy(() =>
+  import("../pages/system/components/InputNumber/InputNumberApiPage.tsx").then((m) => ({ default: m.InputNumberApiPage })),
+);
+const InputPasswordPage = lazy(() =>
+  import("../pages/system/components/InputPassword/InputPasswordPage.tsx").then((m) => ({ default: m.InputPasswordPage })),
+);
+const InputPasswordApiPage = lazy(() =>
+  import("../pages/system/components/InputPassword/InputPasswordApiPage.tsx").then((m) => ({ default: m.InputPasswordApiPage })),
+);
+const InputSearchPage = lazy(() =>
+  import("../pages/system/components/InputSearch/InputSearchPage.tsx").then((m) => ({ default: m.InputSearchPage })),
+);
+const InputSearchApiPage = lazy(() =>
+  import("../pages/system/components/InputSearch/InputSearchApiPage.tsx").then((m) => ({ default: m.InputSearchApiPage })),
+);
+const InputTextPage = lazy(() =>
+  import("../pages/system/components/InputText/InputTextPage.tsx").then((m) => ({ default: m.InputTextPage })),
+);
+const InputTextApiPage = lazy(() =>
+  import("../pages/system/components/InputText/InputTextApiPage.tsx").then((m) => ({ default: m.InputTextApiPage })),
+);
+const OtpInputPage = lazy(() =>
+  import("../pages/system/components/OtpInput/OtpInputPage.tsx").then((m) => ({ default: m.OtpInputPage })),
+);
+const OtpInputApiPage = lazy(() =>
+  import("../pages/system/components/OtpInput/OtpInputApiPage.tsx").then((m) => ({ default: m.OtpInputApiPage })),
+);
+const RadioPage = lazy(() =>
+  import("../pages/system/components/Radio/RadioPage.tsx").then((m) => ({ default: m.RadioPage })),
+);
+const RadioApiPage = lazy(() =>
+  import("../pages/system/components/Radio/RadioApiPage.tsx").then((m) => ({ default: m.RadioApiPage })),
+);
+const RadioGroupPage = lazy(() =>
+  import("../pages/system/components/RadioGroup/RadioGroupPage.tsx").then((m) => ({ default: m.RadioGroupPage })),
+);
+const RadioGroupApiPage = lazy(() =>
+  import("../pages/system/components/RadioGroup/RadioGroupApiPage.tsx").then((m) => ({ default: m.RadioGroupApiPage })),
+);
+const SelectPage = lazy(() =>
+  import("../pages/system/components/Select/SelectPage.tsx").then((m) => ({ default: m.SelectPage })),
+);
+const SelectApiPage = lazy(() =>
+  import("../pages/system/components/Select/SelectApiPage.tsx").then((m) => ({ default: m.SelectApiPage })),
+);
+const SliderPage = lazy(() =>
+  import("../pages/system/components/Slider/SliderPage.tsx").then((m) => ({ default: m.SliderPage })),
+);
+const SliderApiPage = lazy(() =>
+  import("../pages/system/components/Slider/SliderApiPage.tsx").then((m) => ({ default: m.SliderApiPage })),
+);
+const SwitchPage = lazy(() =>
+  import("../pages/system/components/Switch/SwitchPage.tsx").then((m) => ({ default: m.SwitchPage })),
+);
+const SwitchApiPage = lazy(() =>
+  import("../pages/system/components/Switch/SwitchApiPage.tsx").then((m) => ({ default: m.SwitchApiPage })),
+);
+const TextareaPage = lazy(() =>
+  import("../pages/system/components/Textarea/TextareaPage.tsx").then((m) => ({ default: m.TextareaPage })),
+);
+const TextareaApiPage = lazy(() =>
+  import("../pages/system/components/Textarea/TextareaApiPage.tsx").then((m) => ({ default: m.TextareaApiPage })),
+);
+const TooltipPage = lazy(() =>
+  import("../pages/system/components/Tooltip/TooltipPage.tsx").then((m) => ({ default: m.TooltipPage })),
+);
+const TooltipApiPage = lazy(() =>
+  import("../pages/system/components/Tooltip/TooltipApiPage.tsx").then((m) => ({ default: m.TooltipApiPage })),
+);
+const ContainerPage = lazy(() =>
+  import("../pages/system/layout/Container/ContainerPage.tsx").then((m) => ({ default: m.ContainerPage })),
+);
+const ContainerApiPage = lazy(() =>
+  import("../pages/system/layout/Container/ContainerApiPage.tsx").then((m) => ({ default: m.ContainerApiPage })),
+);
+const GridPage = lazy(() =>
+  import("../pages/system/layout/Grid/GridPage.tsx").then((m) => ({ default: m.GridPage })),
+);
+const GridApiPage = lazy(() =>
+  import("../pages/system/layout/Grid/GridApiPage.tsx").then((m) => ({ default: m.GridApiPage })),
+);
+const FlexPage = lazy(() =>
+  import("../pages/system/layout/Flex/FlexPage.tsx").then((m) => ({ default: m.FlexPage })),
+);
+const FlexApiPage = lazy(() =>
+  import("../pages/system/layout/Flex/FlexApiPage.tsx").then((m) => ({ default: m.FlexApiPage })),
+);
+const AspectRatioPage = lazy(() =>
+  import("../pages/system/layout/AspectRatio/AspectRatioPage.tsx").then((m) => ({ default: m.AspectRatioPage })),
+);
+const AspectRatioApiPage = lazy(() =>
+  import("../pages/system/layout/AspectRatio/AspectRatioApiPage.tsx").then((m) => ({ default: m.AspectRatioApiPage })),
+);
+const ResizablePanelsPage = lazy(() =>
+  import("../pages/system/layout/ResizablePanels/ResizablePanelsPage.tsx").then((m) => ({ default: m.ResizablePanelsPage })),
+);
+const ResizablePanelsApiPage = lazy(() =>
+  import("../pages/system/layout/ResizablePanels/ResizablePanelsApiPage.tsx").then((m) => ({ default: m.ResizablePanelsApiPage })),
+);
+const ScrollAreaPage = lazy(() =>
+  import("../pages/system/layout/ScrollArea/ScrollAreaPage.tsx").then((m) => ({ default: m.ScrollAreaPage })),
+);
+const ScrollAreaApiPage = lazy(() =>
+  import("../pages/system/layout/ScrollArea/ScrollAreaApiPage.tsx").then((m) => ({ default: m.ScrollAreaApiPage })),
+);
+const NavbarPage = lazy(() =>
+  import("../pages/system/navigation/Navbar/NavbarPage.tsx").then((m) => ({ default: m.NavbarPage })),
+);
+const NavbarApiPage = lazy(() =>
+  import("../pages/system/navigation/Navbar/NavbarApiPage.tsx").then((m) => ({ default: m.NavbarApiPage })),
+);
+const SidebarPage = lazy(() =>
+  import("../pages/system/navigation/Sidebar/SidebarPage.tsx").then((m) => ({ default: m.SidebarPage })),
+);
+const SidebarApiPage = lazy(() =>
+  import("../pages/system/navigation/Sidebar/SidebarApiPage.tsx").then((m) => ({ default: m.SidebarApiPage })),
+);
+const BreadcrumbsPage = lazy(() =>
+  import("../pages/system/navigation/Breadcrumbs/BreadcrumbsPage.tsx").then((m) => ({ default: m.BreadcrumbsPage })),
+);
+const BreadcrumbsApiPage = lazy(() =>
+  import("../pages/system/navigation/Breadcrumbs/BreadcrumbsApiPage.tsx").then((m) => ({ default: m.BreadcrumbsApiPage })),
+);
+const TabsPage = lazy(() =>
+  import("../pages/system/navigation/Tabs/TabsPage.tsx").then((m) => ({ default: m.TabsPage })),
+);
+const TabsApiPage = lazy(() =>
+  import("../pages/system/navigation/Tabs/TabsApiPage.tsx").then((m) => ({ default: m.TabsApiPage })),
+);
+const PaginationPage = lazy(() =>
+  import("../pages/system/navigation/Pagination/PaginationPage.tsx").then((m) => ({ default: m.PaginationPage })),
+);
+const PaginationApiPage = lazy(() =>
+  import("../pages/system/navigation/Pagination/PaginationApiPage.tsx").then((m) => ({ default: m.PaginationApiPage })),
+);
+const LinkPage = lazy(() =>
+  import("../pages/system/navigation/Link/LinkPage.tsx").then((m) => ({ default: m.LinkPage })),
+);
+const LinkApiPage = lazy(() =>
+  import("../pages/system/navigation/Link/LinkApiPage.tsx").then((m) => ({ default: m.LinkApiPage })),
+);
+const DropdownMenuPage = lazy(() =>
+  import("../pages/system/navigation/DropdownMenu/DropdownMenuPage.tsx").then((m) => ({ default: m.DropdownMenuPage })),
+);
+const DropdownMenuApiPage = lazy(() =>
+  import("../pages/system/navigation/DropdownMenu/DropdownMenuApiPage.tsx").then((m) => ({ default: m.DropdownMenuApiPage })),
+);
+const BlockUiPage = lazy(() =>
+  import("../pages/system/navigation/BlockUi/BlockUiPage.tsx").then((m) => ({ default: m.BlockUiPage })),
+);
+const BlockUiApiPage = lazy(() =>
+  import("../pages/system/navigation/BlockUi/BlockUiApiPage.tsx").then((m) => ({ default: m.BlockUiApiPage })),
+);
+const CommandPalettePage = lazy(() =>
+  import("../pages/system/navigation/CommandPalette/CommandPalettePage.tsx").then((m) => ({ default: m.CommandPalettePage })),
+);
+const CommandPaletteApiPage = lazy(() =>
+  import("../pages/system/navigation/CommandPalette/CommandPaletteApiPage.tsx").then((m) => ({ default: m.CommandPaletteApiPage })),
+);
+const ContextMenuPage = lazy(() =>
+  import("../pages/system/navigation/ContextMenu/ContextMenuPage.tsx").then((m) => ({ default: m.ContextMenuPage })),
+);
+const ContextMenuApiPage = lazy(() =>
+  import("../pages/system/navigation/ContextMenu/ContextMenuApiPage.tsx").then((m) => ({ default: m.ContextMenuApiPage })),
+);
+const FabPage = lazy(() =>
+  import("../pages/system/navigation/Fab/FabPage.tsx").then((m) => ({ default: m.FabPage })),
+);
+const FabApiPage = lazy(() =>
+  import("../pages/system/navigation/Fab/FabApiPage.tsx").then((m) => ({ default: m.FabApiPage })),
+);
+const StepperPage = lazy(() =>
+  import("../pages/system/navigation/Stepper/StepperPage.tsx").then((m) => ({ default: m.StepperPage })),
+);
+const StepperApiPage = lazy(() =>
+  import("../pages/system/navigation/Stepper/StepperApiPage.tsx").then((m) => ({ default: m.StepperApiPage })),
+);
+const ModalPage = lazy(() =>
+  import("../pages/system/feedback/Modal/ModalPage.tsx").then((m) => ({ default: m.ModalPage })),
+);
+const ModalApiPage = lazy(() =>
+  import("../pages/system/feedback/Modal/ModalApiPage.tsx").then((m) => ({ default: m.ModalApiPage })),
+);
+const DrawerPage = lazy(() =>
+  import("../pages/system/feedback/Drawer/DrawerPage.tsx").then((m) => ({ default: m.DrawerPage })),
+);
+const DrawerApiPage = lazy(() =>
+  import("../pages/system/feedback/Drawer/DrawerApiPage.tsx").then((m) => ({ default: m.DrawerApiPage })),
+);
+const AlertPage = lazy(() =>
+  import("../pages/system/feedback/Alert/AlertPage.tsx").then((m) => ({ default: m.AlertPage })),
+);
+const AlertApiPage = lazy(() =>
+  import("../pages/system/feedback/Alert/AlertApiPage.tsx").then((m) => ({ default: m.AlertApiPage })),
+);
+const BadgePage = lazy(() =>
+  import("../pages/system/feedback/Badge/BadgePage.tsx").then((m) => ({ default: m.BadgePage })),
+);
+const BadgeApiPage = lazy(() =>
+  import("../pages/system/feedback/Badge/BadgeApiPage.tsx").then((m) => ({ default: m.BadgeApiPage })),
+);
+const CopyToClipboardPage = lazy(() =>
+  import("../pages/system/feedback/CopyToClipboard/CopyToClipboardPage.tsx").then((m) => ({ default: m.CopyToClipboardPage })),
+);
+const CopyToClipboardApiPage = lazy(() =>
+  import("../pages/system/feedback/CopyToClipboard/CopyToClipboardApiPage.tsx").then((m) => ({ default: m.CopyToClipboardApiPage })),
+);
+const PopconfirmPage = lazy(() =>
+  import("../pages/system/feedback/Popconfirm/PopconfirmPage.tsx").then((m) => ({ default: m.PopconfirmPage })),
+);
+const PopconfirmApiPage = lazy(() =>
+  import("../pages/system/feedback/Popconfirm/PopconfirmApiPage.tsx").then((m) => ({ default: m.PopconfirmApiPage })),
+);
+const ProgressBarPage = lazy(() =>
+  import("../pages/system/feedback/ProgressBar/ProgressBarPage.tsx").then((m) => ({ default: m.ProgressBarPage })),
+);
+const ProgressBarApiPage = lazy(() =>
+  import("../pages/system/feedback/ProgressBar/ProgressBarApiPage.tsx").then((m) => ({ default: m.ProgressBarApiPage })),
+);
+const SkeletonPage = lazy(() =>
+  import("../pages/system/feedback/Skeleton/SkeletonPage.tsx").then((m) => ({ default: m.SkeletonPage })),
+);
+const SkeletonApiPage = lazy(() =>
+  import("../pages/system/feedback/Skeleton/SkeletonApiPage.tsx").then((m) => ({ default: m.SkeletonApiPage })),
+);
+const SpinnerPage = lazy(() =>
+  import("../pages/system/feedback/Spinner/SpinnerPage.tsx").then((m) => ({ default: m.SpinnerPage })),
+);
+const SpinnerApiPage = lazy(() =>
+  import("../pages/system/feedback/Spinner/SpinnerApiPage.tsx").then((m) => ({ default: m.SpinnerApiPage })),
+);
+const ToastPage = lazy(() =>
+  import("../pages/system/feedback/Toast/ToastPage.tsx").then((m) => ({ default: m.ToastPage })),
+);
+const ToastApiPage = lazy(() =>
+  import("../pages/system/feedback/Toast/ToastApiPage.tsx").then((m) => ({ default: m.ToastApiPage })),
+);
+const CardPage = lazy(() =>
+  import("../pages/system/data-display/Card/CardPage.tsx").then((m) => ({ default: m.CardPage })),
+);
+const CardApiPage = lazy(() =>
+  import("../pages/system/data-display/Card/CardApiPage.tsx").then((m) => ({ default: m.CardApiPage })),
+);
+const AccordionPage = lazy(() =>
+  import("../pages/system/data-display/Accordion/AccordionPage.tsx").then((m) => ({ default: m.AccordionPage })),
+);
+const AccordionApiPage = lazy(() =>
+  import("../pages/system/data-display/Accordion/AccordionApiPage.tsx").then((m) => ({ default: m.AccordionApiPage })),
+);
+const AvatarPage = lazy(() =>
+  import("../pages/system/data-display/Avatar/AvatarPage.tsx").then((m) => ({ default: m.AvatarPage })),
+);
+const AvatarApiPage = lazy(() =>
+  import("../pages/system/data-display/Avatar/AvatarApiPage.tsx").then((m) => ({ default: m.AvatarApiPage })),
+);
+const DividerPage = lazy(() =>
+  import("../pages/system/data-display/Divider/DividerPage.tsx").then((m) => ({ default: m.DividerPage })),
+);
+const DividerApiPage = lazy(() =>
+  import("../pages/system/data-display/Divider/DividerApiPage.tsx").then((m) => ({ default: m.DividerApiPage })),
+);
+const EmptyStatePage = lazy(() =>
+  import("../pages/system/data-display/EmptyState/EmptyStatePage.tsx").then((m) => ({ default: m.EmptyStatePage })),
+);
+const EmptyStateApiPage = lazy(() =>
+  import("../pages/system/data-display/EmptyState/EmptyStateApiPage.tsx").then((m) => ({ default: m.EmptyStateApiPage })),
+);
+const IndicatorPage = lazy(() =>
+  import("../pages/system/data-display/Indicator/IndicatorPage.tsx").then((m) => ({ default: m.IndicatorPage })),
+);
+const IndicatorApiPage = lazy(() =>
+  import("../pages/system/data-display/Indicator/IndicatorApiPage.tsx").then((m) => ({ default: m.IndicatorApiPage })),
+);
+const ListPage = lazy(() =>
+  import("../pages/system/data-display/List/ListPage.tsx").then((m) => ({ default: m.ListPage })),
+);
+const ListApiPage = lazy(() =>
+  import("../pages/system/data-display/List/ListApiPage.tsx").then((m) => ({ default: m.ListApiPage })),
+);
+const PropertyListPage = lazy(() =>
+  import("../pages/system/data-display/PropertyList/PropertyListPage.tsx").then((m) => ({ default: m.PropertyListPage })),
+);
+const PropertyListApiPage = lazy(() =>
+  import("../pages/system/data-display/PropertyList/PropertyListApiPage.tsx").then((m) => ({ default: m.PropertyListApiPage })),
+);
+const ShinePage = lazy(() =>
+  import("../pages/system/data-display/Shine/ShinePage.tsx").then((m) => ({ default: m.ShinePage })),
+);
+const ShineApiPage = lazy(() =>
+  import("../pages/system/data-display/Shine/ShineApiPage.tsx").then((m) => ({ default: m.ShineApiPage })),
+);
+const StatisticCardPage = lazy(() =>
+  import("../pages/system/data-display/StatisticCard/StatisticCardPage.tsx").then((m) => ({ default: m.StatisticCardPage })),
+);
+const StatisticCardApiPage = lazy(() =>
+  import("../pages/system/data-display/StatisticCard/StatisticCardApiPage.tsx").then((m) => ({ default: m.StatisticCardApiPage })),
+);
+const TablePage = lazy(() =>
+  import("../pages/system/data-display/Table/TablePage.tsx").then((m) => ({ default: m.TablePage })),
+);
+const TableApiPage = lazy(() =>
+  import("../pages/system/data-display/Table/TableApiPage.tsx").then((m) => ({ default: m.TableApiPage })),
+);
+const TimelinePage = lazy(() =>
+  import("../pages/system/data-display/Timeline/TimelinePage.tsx").then((m) => ({ default: m.TimelinePage })),
+);
+const TimelineApiPage = lazy(() =>
+  import("../pages/system/data-display/Timeline/TimelineApiPage.tsx").then((m) => ({ default: m.TimelineApiPage })),
+);
+const TransitionPage = lazy(() =>
+  import("../pages/system/data-display/Transition/TransitionPage.tsx").then((m) => ({ default: m.TransitionPage })),
+);
+const TransitionApiPage = lazy(() =>
+  import("../pages/system/data-display/Transition/TransitionApiPage.tsx").then((m) => ({ default: m.TransitionApiPage })),
+);
+const TreeViewPage = lazy(() =>
+  import("../pages/system/data-display/TreeView/TreeViewPage.tsx").then((m) => ({ default: m.TreeViewPage })),
+);
+const TreeViewApiPage = lazy(() =>
+  import("../pages/system/data-display/TreeView/TreeViewApiPage.tsx").then((m) => ({ default: m.TreeViewApiPage })),
+);
 
 type PageRoute = { path: string; Page: ComponentType };
 type ComponentPageRoute = PageRoute & { ApiPage: ComponentType };

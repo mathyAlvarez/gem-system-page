@@ -280,36 +280,21 @@
   padding-inline: var(--gem-space-3);
   background: var(--gem-color-bg-subtle);
 
-  // Plain text shown until Monaco mounts — same metrics so the swap does not jump.
-  &__fallback {
+  &__pre {
     margin: 0;
-    padding: 1rem 0;
-    overflow: hidden;
+    padding: var(--gem-space-4) 0;
+    overflow-x: auto;
     font-family: "JetBrains Mono", monospace;
     font-size: 13px;
     line-height: 20px;
-    white-space: pre-wrap;
-    word-break: break-word;
-    color: var(--gem-color-fg);
-    background: transparent;
-
-    code {
-      font: inherit;
-    }
+    background: transparent !important;
   }
 
-  &__editor {
-    position: absolute;
-    inset: 0;
-    opacity: 0;
-    pointer-events: none;
-
-    &[data-ready] {
-      position: relative;
-      inset: auto;
-      opacity: 1;
-      pointer-events: auto;
-    }
+  &__code {
+    display: block;
+    font: inherit;
+    white-space: pre;
+    word-break: normal;
   }
 }
 

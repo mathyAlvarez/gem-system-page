@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@gem-org/gem-system";
@@ -55,11 +56,35 @@ export default function App() {
 
           <Route element={<DocsLayout />}>
             {docsPages.map(({ path, Page }) => (
-              <Route key={path} path={path} element={<Page />} />
+              <Route
+                key={path}
+                path={path}
+                element={
+                  <Suspense fallback={null}>
+                    <Page />
+                  </Suspense>
+                }
+              />
             ))}
             {componentPages.flatMap(({ path, Page, ApiPage }) => [
-              <Route key={path} path={path} element={<Page />} />,
-              <Route key={`${path}/api`} path={`${path}/api`} element={<ApiPage />} />,
+              <Route
+                key={path}
+                path={path}
+                element={
+                  <Suspense fallback={null}>
+                    <Page />
+                  </Suspense>
+                }
+              />,
+              <Route
+                key={`${path}/api`}
+                path={`${path}/api`}
+                element={
+                  <Suspense fallback={null}>
+                    <ApiPage />
+                  </Suspense>
+                }
+              />,
             ])}
 
             {placeholderRoutes("system")}

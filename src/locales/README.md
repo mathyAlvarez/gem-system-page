@@ -8,7 +8,8 @@ Las traducciones **no se bundlean**. La app las pide al API público de Gem-lati
 
 | Archivo | Rol |
 | --- | --- |
-| `key-map.json` | `namespace:old.path` → `{ flat, kind }` para inflar el flat del API al nested de i18n |
+| `namespaces.json` | Lista chica de ns (boot sin bajar el key-map) |
+| `key-map.json` | `namespace:old.path` → `{ flat, kind }`; se carga lazy al aplicar el flat del API |
 | `es/`, `en/` | Authoring nested (fuente para export / tipado) |
 
 Hidratación:

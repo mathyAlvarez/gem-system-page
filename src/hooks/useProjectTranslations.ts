@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import i18n, { applyFlatTranslations } from "../locales/index.ts";
 import {
@@ -20,7 +20,13 @@ import {
   type TranslationMapFlat,
 } from "../services/translations.ts";
 
-function pickPreferredLocale(languages: ProjectLanguage[], preferred: string | null) {
+/** Fresh localStorage cache → skip re-downloading ~1.6MB on every dev reload. */
+const TRANSLATIONS_STALE_MS = 30 * 60_000;
+
+function pickPreferredLocale(
+  languages: ProjectLanguage[],
+  preferred: string | null,
+) {
   if (preferred && languages.some((item) => item.language === preferred)) {
     return preferred;
   }
@@ -35,21 +41,32 @@ function pickPreferredLocale(languages: ProjectLanguage[], preferred: string | n
   );
 }
 
-export function useProjectLanguagesQuery(enabled: boolean) {
+export function useProjectLanguagesQuery(
+  enabled: boolean,
+  initialData?: ProjectLanguage[],
+) {
   return useQuery({
     queryKey: translationsQueryKeys.languages(),
     queryFn: fetchProjectLanguages,
     enabled,
-    staleTime: 5 * 60_000,
+    staleTime: TRANSLATIONS_STALE_MS,
+    initialData,
+    initialDataUpdatedAt: initialData?.length ? Date.now() : undefined,
   });
 }
 
-export function useProjectTranslationsQuery(locale: string | null, enabled: boolean) {
+export function useProjectTranslationsQuery(
+  locale: string | null,
+  enabled: boolean,
+  initialData?: TranslationMapFlat | null,
+) {
   return useQuery({
     queryKey: translationsQueryKeys.map(locale ?? ""),
     queryFn: () => fetchProjectTranslations(locale!),
     enabled: Boolean(enabled && locale),
-    staleTime: 5 * 60_000,
+    staleTime: TRANSLATIONS_STALE_MS,
+    initialData: initialData ?? undefined,
+    initialDataUpdatedAt: initialData ? Date.now() : undefined,
   });
 }
 
@@ -64,16 +81,27 @@ export function useProjectTranslations() {
     () => initial.translations,
   );
 
-  const languagesQuery = useProjectLanguagesQuery(apiEnabled);
-  const translationsQuery = useProjectTranslationsQuery(locale, apiEnabled);
+  const cachedForLocale = locale ? readCachedTranslations(locale) : null;
+
+  const languagesQuery = useProjectLanguagesQuery(
+    apiEnabled,
+    initial.languages ?? undefined,
+  );
+
+  // Wait for languages (or cache) before fetching the map: avoids es→en double fetch.
+  const languagesSettled =
+    !apiEnabled ||
+    languagesQuery.isFetched ||
+    Boolean(initial.languages?.length);
+
+  const translationsQuery = useProjectTranslationsQuery(
+    locale,
+    apiEnabled && languagesSettled,
+    cachedForLocale ?? initial.translations,
+  );
 
   const languages = languagesQuery.data ?? initial.languages ?? [];
-
-  // Apply cached map on first paint (offline / before network).
-  useEffect(() => {
-    if (!initial.translations || !initial.locale) return;
-    void applyFlatTranslations(initial.locale, initial.translations);
-  }, [initial.locale, initial.translations]);
+  const appliedRef = useRef<string | null>(null);
 
   useEffect(() => {
     if (!languagesQuery.data?.length) return;
@@ -84,22 +112,18 @@ export function useProjectTranslations() {
     if (!readCachedLocale()) writeCachedLocale(next);
   }, [languagesQuery.data, locale]);
 
-  // Cache → i18n while the query loads.
   useEffect(() => {
-    if (!locale) return;
-    const cached = readCachedTranslations(locale);
-    if (!cached) return;
-    void applyFlatTranslations(locale, cached);
-    setTranslations(cached);
-  }, [locale]);
+    const map = translationsQuery.data;
+    if (!locale || !map) return;
+    const token = `${locale}:${Object.keys(map).length}`;
+    if (appliedRef.current === token) return;
+    appliedRef.current = token;
 
-  // API map → i18n + cache.
-  useEffect(() => {
-    if (!translationsQuery.data || !locale) return;
-    void applyFlatTranslations(locale, translationsQuery.data);
-    writeCachedTranslations(locale, translationsQuery.data);
-    writeCachedLocale(locale);
-    setTranslations(translationsQuery.data);
+    void applyFlatTranslations(locale, map).then(() => {
+      writeCachedTranslations(locale, map);
+      writeCachedLocale(locale);
+      setTranslations(map);
+    });
   }, [translationsQuery.data, locale]);
 
   const setLocale = useCallback((next: string) => {
@@ -114,11 +138,19 @@ export function useProjectTranslations() {
     languages,
     locale,
     translations,
-    loadingLanguages: apiEnabled && languagesQuery.isLoading,
-    loadingTranslations: apiEnabled && Boolean(locale) && translationsQuery.isFetching,
+    loadingLanguages: apiEnabled && languagesQuery.isLoading && !languages.length,
+    loadingTranslations:
+      apiEnabled &&
+      Boolean(locale) &&
+      translationsQuery.isFetching &&
+      !translations,
     error:
-      (languagesQuery.error instanceof Error ? languagesQuery.error.message : null) ??
-      (translationsQuery.error instanceof Error ? translationsQuery.error.message : null),
+      (languagesQuery.error instanceof Error
+        ? languagesQuery.error.message
+        : null) ??
+      (translationsQuery.error instanceof Error
+        ? translationsQuery.error.message
+        : null),
     setLocale,
     apiEnabled,
   };

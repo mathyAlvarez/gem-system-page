@@ -15,10 +15,16 @@ en `DocsLayout`; la home (`MarketingLayout`) queda fuera de este blueprint.
 - `react-i18next` + `i18next-browser-languagedetector`, claves tipadas (ver sección i18n).
 - Estilos: SCSS + BEM (ver sección Estilos: SCSS + BEM) y Tailwind v4 solo para utilidades en ejemplos.
 - `class-variance-authority`, `clsx` y `tailwind-merge` (helper `cn` en `src/lib/cn.ts`) para los ejemplos de estilos.
-- `@monaco-editor/react` para mostrar código (solo lectura).
+- `prism-react-renderer` para mostrar código (solo lectura, ~15 KB).
 - La UI del sitio se arma con los componentes del propio design system (`Navbar`, `Sidebar`, `Tabs`,
   `Select`, `Typography`, `CopyToClipboard`, `Indicator`…). En un sitio de gemffects, usar
   gem-system para la UI y gemffects solo para lo que se documenta.
+
+## Code comments
+
+- All code comments and JSDoc in **English** (`//`, `/* */`, `/** */`).
+- User-facing copy stays in locale JSON (`es` / `en`); that is not source comments.
+- Prefer short, why-oriented comments. When editing a file, translate any Spanish comments you touch.
 
 ## Carpetas
 
@@ -220,9 +226,9 @@ Para un link en la descripción, pasar un `<Trans>` como ReactNode.
 - `CodeBlock code label language` → bloque con header (label + `CopyToClipboard`) y `CodeViewer`.
 - `DemoBlock code label stack overflow` → preview sobre una grilla + código debajo.
   `stack` apila en columna; `overflow` deja escapar popovers del preview.
-- `CodeViewer`: Monaco en solo lectura, tema generado de los tokens (`--gem-color-bg-subtle`),
-  sin diagnósticos (los fragmentos no compilan solos), altura según el contenido y un `Indicator`
-  con el lenguaje. Lenguajes: `typescript | javascript | html | css | shell | json`.
+- `CodeViewer`: Prism (`prism-react-renderer`) en solo lectura, tema light/dark (`github` /
+  `vsDark`) con fondo de tokens (`--gem-color-bg-subtle`) y un `Indicator` con el lenguaje.
+  Lenguajes: `tsx | typescript | javascript | html | css | shell | json`.
 - Pestañas multiarchivo (`lib/codeFiles.ts`): si `code` es el `?raw` de un archivo dentro de
   `src/pages/**/examples/`, se siguen sus imports relativos (`./demo.tsx`, `./x-demo.css`) y cada
   archivo aparece como pestaña. Por eso los ejemplos importan sus helpers con ruta relativa y extensión.
@@ -498,7 +504,7 @@ Para pisar variables desde Tailwind: `[--gem-tree-indent:1.5rem]`.
 - La librería expone `setTheme`, `toggleTheme`, `getTheme` y `THEME_ATTRIBUTE` (`data-theme` en `<html>`).
 - `theme.ts` restaura el tema de `localStorage` (`gem-docs-theme`) y lo guarda con un
   `MutationObserver` sobre el atributo.
-- `useGemTheme()` usa `useSyncExternalStore` sobre ese atributo; lo consumen `ThemeToggle` y Monaco.
+- `useGemTheme()` usa `useSyncExternalStore` sobre ese atributo; lo consumen `ThemeToggle` y `CodeViewer`.
 - Dark mode en SCSS: reasignar variables con `[data-theme="dark"] &`.
 
 ## Cosas aprendidas

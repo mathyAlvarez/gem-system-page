@@ -17,7 +17,6 @@ import {
 } from "../data/navigation.ts";
 import { PRODUCTS, resolveProduct, type ProductId } from "../data/products.ts";
 import { implementedRoutes } from "../data/routes.ts";
-import { preloadMonaco } from "../lib/preloadMonaco.ts";
 import "./AppNavbar.scss";
 import "./DocsLayout.scss";
 
@@ -116,11 +115,6 @@ export function DocsLayout() {
   const hasToc = routeGroups.some(({ base }) =>
     location.pathname.startsWith(`/${productId}/${base}/`),
   );
-
-  // Warm Monaco as soon as docs shell mounts so the first CodeBlock is not cold.
-  useEffect(() => {
-    void preloadMonaco();
-  }, []);
 
   // Reset main scroll on every route change. Second frame covers Tabs that scroll on mount.
   useLayoutEffect(() => {
@@ -227,7 +221,7 @@ export function DocsLayout() {
         <main ref={contentRef} className="docs-content">
           {/*
             Remount page content when the product changes to drop any local UI state
-            (playgrounds, open modals, Monaco models) from the previous zone.
+            (playgrounds, open modals) from the previous zone.
           */}
           <div key={productId} className="docs-content__zone">
             {hasToc ? (

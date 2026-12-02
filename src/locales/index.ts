@@ -1,8 +1,7 @@
-import i18n, { type Resource, type ResourceLanguage } from "i18next";
+import i18n from "i18next";
 import LanguageDetector from "i18next-browser-languagedetector";
 import { initReactI18next } from "react-i18next";
-import keyMap from "./key-map.json";
-import { readInitialTranslationsCache } from "../lib/translationsCache.ts";
+import namespaces from "./namespaces.json";
 import { translationsDefaultLocale } from "../services/translations.ts";
 import { inflateFlat, type FlatMap, type KeyMap } from "./inflate.ts";
 
@@ -11,37 +10,51 @@ export type SupportedLanguage = (typeof supportedLanguages)[number];
 
 export const defaultNS = "common";
 
-const typedKeyMap = keyMap as KeyMap;
+const nsList = namespaces as string[];
 
-const namespaces = [
-  ...new Set(Object.keys(typedKeyMap).map((ref) => ref.slice(0, ref.indexOf(":")))),
-].sort((a, b) => a.localeCompare(b));
+let keyMapCache: KeyMap | null = null;
+let keyMapLoading: Promise<KeyMap> | null = null;
+
+/** Lazy-load key-map (~2MB) so it does not block first paint. */
+export function loadKeyMap(): Promise<KeyMap> {
+  if (keyMapCache) return Promise.resolve(keyMapCache);
+  if (!keyMapLoading) {
+    keyMapLoading = import("./key-map.json").then((mod) => {
+      keyMapCache = mod.default as KeyMap;
+      return keyMapCache;
+    });
+  }
+  return keyMapLoading;
+}
+
+// Prefetch on idle so inflate is warm when translations arrive.
+const schedule =
+  typeof window !== "undefined" && "requestIdleCallback" in window
+    ? (cb: () => void) => window.requestIdleCallback(cb)
+    : (cb: () => void) => setTimeout(cb, 1);
+schedule(() => {
+  void loadKeyMap();
+});
 
 function ensureSupportedLocale(locale: string) {
   const current = i18n.options.supportedLngs;
   if (!Array.isArray(current) || current.includes(locale)) return;
-  i18n.options.supportedLngs = [...current.filter((lng) => lng !== "cimode"), locale, "cimode"];
+  i18n.options.supportedLngs = [
+    ...current.filter((lng) => lng !== "cimode"),
+    locale,
+    "cimode",
+  ];
 }
 
-function nestedResourcesFromFlat(flat: FlatMap): ResourceLanguage {
-  return inflateFlat(flat, typedKeyMap) as ResourceLanguage;
-}
-
-/** Fuente de verdad = API Gem-lations; localStorage evita flash en la 1ª pintura. */
-const initialCache = readInitialTranslationsCache();
-const bootLocale =
-  (initialCache.translations ? initialCache.locale : null) || translationsDefaultLocale();
-const bootResources: Resource = initialCache.translations
-  ? { [bootLocale]: nestedResourcesFromFlat(initialCache.translations) }
-  : {};
+const bootLocale = translationsDefaultLocale();
 
 void i18n
   .use(LanguageDetector)
   .use(initReactI18next)
   .init({
-    resources: bootResources,
+    resources: {},
     lng: bootLocale,
-    ns: namespaces,
+    ns: nsList,
     defaultNS,
     fallbackLng: false,
     supportedLngs: [...supportedLanguages],
@@ -70,18 +83,15 @@ i18n.on("languageChanged", syncHtmlLang);
 export default i18n;
 
 /**
- * Aplica un mapa flat de Gem-lations (`GET /i18n/{lang}`) al locale activo.
- * Infla al nested que usan las páginas (`useTranslation(ns)` + `t("a.b")`).
+ * Apply a Gem-lations flat map (`GET /i18n/{lang}`) to the active locale.
+ * Inflates into the nested shape pages already use (`useTranslation(ns)` + `t("a.b")`).
  */
-export function applyFlatTranslations(locale: string, flat: FlatMap) {
+export async function applyFlatTranslations(locale: string, flat: FlatMap) {
   ensureSupportedLocale(locale);
-  const nested = nestedResourcesFromFlat(flat);
-  for (const ns of namespaces) {
-    if (i18n.hasResourceBundle(locale, ns)) {
-      i18n.removeResourceBundle(locale, ns);
-    }
-  }
+  const keyMap = await loadKeyMap();
+  const nested = inflateFlat(flat, keyMap);
   for (const [ns, bundle] of Object.entries(nested)) {
+    // Deep overwrite; skip removeResourceBundle (expensive with ~120 namespaces).
     i18n.addResourceBundle(locale, ns, bundle, true, true);
   }
   return i18n.changeLanguage(locale);
