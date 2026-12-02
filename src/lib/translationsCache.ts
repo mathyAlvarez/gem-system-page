@@ -63,21 +63,43 @@ export function writeCachedTranslations(locale: string, map: TranslationMapFlat)
   }
 }
 
-function readI18nDetectorLocale(): string | null {
-  try {
-    return localStorage.getItem("gem-docs-language")?.trim() || null;
-  } catch {
-    return null;
+export function detectBrowserLocales(): string[] {
+  if (typeof navigator === "undefined") return [];
+  const raw = [...(navigator.languages ?? []), navigator.language].filter(Boolean);
+  const out: string[] = [];
+  for (const tag of raw) {
+    const full = String(tag).trim().toLowerCase();
+    if (!full) continue;
+    const base = full.split("-")[0] ?? "";
+    if (!out.includes(full)) out.push(full);
+    if (base && !out.includes(base)) out.push(base);
   }
+  return out;
+}
+
+export function detectBrowserLocaleCode(): string | null {
+  return (
+    detectBrowserLocales().find((code) => !code.includes("-")) ?? detectBrowserLocales()[0] ?? null
+  );
+}
+
+export function matchBrowserLocale(available: string[]): string | null {
+  if (!available.length) return null;
+  const lower = new Map(available.map((code) => [code.toLowerCase(), code]));
+  for (const code of detectBrowserLocales()) {
+    const hit = lower.get(code);
+    if (hit) return hit;
+  }
+  return null;
 }
 
 /** Snapshot for first paint before React Query resolves. */
 export function readInitialTranslationsCache() {
-  const storedLocale =
-    readCachedLocale() || readI18nDetectorLocale() || translationsDefaultLocale();
+  const storedLocale = readCachedLocale();
+  const locale = storedLocale || detectBrowserLocaleCode() || translationsDefaultLocale();
   return {
-    locale: storedLocale,
-    translations: readCachedTranslations(storedLocale),
+    locale,
+    translations: readCachedTranslations(locale),
     languages: readCachedLanguages(),
   };
 }

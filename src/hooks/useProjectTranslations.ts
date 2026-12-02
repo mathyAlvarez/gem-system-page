@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import i18n, { applyFlatTranslations } from "../locales/index.ts";
 import {
+  matchBrowserLocale,
   readCachedLocale,
   readCachedTranslations,
   readInitialTranslationsCache,
@@ -19,13 +20,12 @@ import {
   type TranslationMapFlat,
 } from "../services/translations.ts";
 
-function pickPreferredLocale(
-  languages: ProjectLanguage[],
-  preferred: string | null,
-) {
+function pickPreferredLocale(languages: ProjectLanguage[], preferred: string | null) {
   if (preferred && languages.some((item) => item.language === preferred)) {
     return preferred;
   }
+  const fromBrowser = matchBrowserLocale(languages.map((item) => item.language));
+  if (fromBrowser) return fromBrowser;
   const fromEnv = translationsDefaultLocale();
   return (
     languages.find((item) => item.language === fromEnv)?.language ??
@@ -53,21 +53,12 @@ export function useProjectTranslationsQuery(locale: string | null, enabled: bool
   });
 }
 
-/**
- * Hidrata i18n desde cache/API (mismo flujo que translate-page, con TanStack Query).
- * - Cache hit → aplica ya
- * - API OK → reemplaza recursos + actualiza localStorage
- * - Sin API key → solo cache (no hay traducciones bundleadas)
- */
 export function useProjectTranslations() {
   const apiEnabled = hasTranslationsApiKey();
   const initial = useMemo(() => readInitialTranslationsCache(), []);
 
   const [locale, setLocaleState] = useState<string | null>(
-    () =>
-      initial.locale ||
-      i18n.resolvedLanguage ||
-      translationsDefaultLocale(),
+    () => initial.locale || i18n.resolvedLanguage || translationsDefaultLocale(),
   );
   const [translations, setTranslations] = useState<TranslationMapFlat | null>(
     () => initial.translations,
@@ -84,18 +75,13 @@ export function useProjectTranslations() {
     void applyFlatTranslations(initial.locale, initial.translations);
   }, [initial.locale, initial.translations]);
 
-  // Prefer API languages → pick locale once.
   useEffect(() => {
     if (!languagesQuery.data?.length) return;
     writeCachedLanguages(languagesQuery.data);
-    const next = pickPreferredLocale(
-      languagesQuery.data,
-      readCachedLocale() ?? locale,
-    );
-    if (next && next !== locale) {
-      setLocaleState(next);
-      writeCachedLocale(next);
-    }
+    const next = pickPreferredLocale(languagesQuery.data, readCachedLocale());
+    if (!next) return;
+    if (next !== locale) setLocaleState(next);
+    if (!readCachedLocale()) writeCachedLocale(next);
   }, [languagesQuery.data, locale]);
 
   // Cache → i18n while the query loads.
@@ -129,15 +115,10 @@ export function useProjectTranslations() {
     locale,
     translations,
     loadingLanguages: apiEnabled && languagesQuery.isLoading,
-    loadingTranslations:
-      apiEnabled && Boolean(locale) && translationsQuery.isFetching,
+    loadingTranslations: apiEnabled && Boolean(locale) && translationsQuery.isFetching,
     error:
-      (languagesQuery.error instanceof Error
-        ? languagesQuery.error.message
-        : null) ??
-      (translationsQuery.error instanceof Error
-        ? translationsQuery.error.message
-        : null),
+      (languagesQuery.error instanceof Error ? languagesQuery.error.message : null) ??
+      (translationsQuery.error instanceof Error ? translationsQuery.error.message : null),
     setLocale,
     apiEnabled,
   };

@@ -14,19 +14,13 @@ export const defaultNS = "common";
 const typedKeyMap = keyMap as KeyMap;
 
 const namespaces = [
-  ...new Set(
-    Object.keys(typedKeyMap).map((ref) => ref.slice(0, ref.indexOf(":"))),
-  ),
+  ...new Set(Object.keys(typedKeyMap).map((ref) => ref.slice(0, ref.indexOf(":")))),
 ].sort((a, b) => a.localeCompare(b));
 
 function ensureSupportedLocale(locale: string) {
   const current = i18n.options.supportedLngs;
   if (!Array.isArray(current) || current.includes(locale)) return;
-  i18n.options.supportedLngs = [
-    ...current.filter((lng) => lng !== "cimode"),
-    locale,
-    "cimode",
-  ];
+  i18n.options.supportedLngs = [...current.filter((lng) => lng !== "cimode"), locale, "cimode"];
 }
 
 function nestedResourcesFromFlat(flat: FlatMap): ResourceLanguage {
@@ -36,8 +30,7 @@ function nestedResourcesFromFlat(flat: FlatMap): ResourceLanguage {
 /** Fuente de verdad = API Gem-lations; localStorage evita flash en la 1ª pintura. */
 const initialCache = readInitialTranslationsCache();
 const bootLocale =
-  (initialCache.translations ? initialCache.locale : null) ||
-  translationsDefaultLocale();
+  (initialCache.translations ? initialCache.locale : null) || translationsDefaultLocale();
 const bootResources: Resource = initialCache.translations
   ? { [bootLocale]: nestedResourcesFromFlat(initialCache.translations) }
   : {};
@@ -62,6 +55,7 @@ void i18n
       order: ["localStorage", "navigator", "htmlTag"],
       lookupLocalStorage: "gem-docs-language",
       caches: ["localStorage"],
+      convertDetectedLanguage: (lng: string) => lng.split("-")[0] ?? lng,
     },
     react: { useSuspense: false },
   });
