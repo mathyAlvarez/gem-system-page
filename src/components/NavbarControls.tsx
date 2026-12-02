@@ -1,32 +1,64 @@
+import { useMemo } from "react";
 import { Button, Select, type SelectValue } from "@gem-org/gem-system";
 import { toggleTheme } from "@gem-org/gem-system/tokens";
 import { useTranslation } from "react-i18next";
 import { useLocation } from "react-router-dom";
+import { useProjectLocale } from "../context/ProjectLocaleContext.tsx";
 import { resolveProduct } from "../data/products.ts";
 import { versionsFor } from "../data/versions.ts";
 import { useGemTheme } from "../hooks/useGemTheme.ts";
-import { supportedLanguages } from "../locales/index.ts";
+import { supportedLanguages, type SupportedLanguage } from "../locales/index.ts";
 import { Moon, Sun } from "./ThemeIcons.tsx";
+
+function languageLabel(
+  code: string,
+  t: (key: `language.${SupportedLanguage}`) => string,
+  description?: string,
+) {
+  if (code === "es" || code === "en") return t(`language.${code}`);
+  if (description) return `${code.toUpperCase()} — ${description}`;
+  return code.toUpperCase();
+}
 
 export function LanguageSelect() {
   const { t, i18n } = useTranslation();
-  const options = supportedLanguages.map((language) => ({
-    value: language,
-    label: t(`language.${language}`),
-  }));
+  const { languages, locale, setLocale, loadingLanguages, apiEnabled } =
+    useProjectLocale();
+
+  const options = useMemo(() => {
+    if (apiEnabled && languages.length > 0) {
+      return languages.map((item) => ({
+        value: item.language,
+        label: languageLabel(item.language, t, item.description),
+      }));
+    }
+    return supportedLanguages.map((language) => ({
+      value: language,
+      label: t(`language.${language}`),
+    }));
+  }, [apiEnabled, languages, t]);
 
   const handleChange = (value: SelectValue) => {
-    if (typeof value === "string") void i18n.changeLanguage(value);
+    if (typeof value !== "string") return;
+    if (apiEnabled) {
+      setLocale(value);
+      return;
+    }
+    void i18n.changeLanguage(value);
   };
+
+  const current =
+    (apiEnabled ? locale : null) ?? i18n.resolvedLanguage ?? "es";
 
   return (
     <Select
       aria-label={t("language.label")}
       size="sm"
       options={options}
-      value={i18n.resolvedLanguage ?? "es"}
+      value={current}
       onChange={handleChange}
       searchable={false}
+      isDisabled={apiEnabled && loadingLanguages && options.length === 0}
       wrapperClassName="docs-navbar__language"
     />
   );

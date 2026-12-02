@@ -9,6 +9,8 @@
     "lint": "oxlint",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "locales:flatten": "node scripts/flatten-locales.mjs",
+    "locales:types": "node scripts/generate-locale-types.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -16,6 +18,7 @@
     "@gem-org/gemffects": "^1.0.0",
     "@gem-org/gemsitions": "^1.0.0-beta.1",
     "@monaco-editor/react": "^4.7.0",
+    "@tanstack/react-query": "^5.108.4",
     "@tanstack/react-table": "^9.2.4",
     "@tanstack/react-virtual": "^3.14.13",
     "class-variance-authority": "^0.7.1",

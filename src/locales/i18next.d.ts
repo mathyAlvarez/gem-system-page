@@ -1,9 +1,10 @@
 import "i18next";
-import type { defaultNS, resources } from "./index.ts";
+import type { defaultNS } from "./index.ts";
+import type { DocsResources } from "./resources.types.ts";
 
 declare module "i18next" {
   interface CustomTypeOptions {
     defaultNS: typeof defaultNS;
-    resources: (typeof resources)["es"];
+    resources: DocsResources;
   }
 }

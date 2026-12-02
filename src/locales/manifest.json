@@ -1,0 +1,28 @@
+{
+  "maxKeysPerFile": 2000,
+  "maxBytes": 2097152,
+  "langs": {
+    "es": [
+      "es.json",
+      "es-1.json",
+      "es-2.json",
+      "es-3.json",
+      "es-4.json",
+      "es-5.json",
+      "es-6.json",
+      "es-7.json",
+      "es-8.json"
+    ],
+    "en": [
+      "en.json",
+      "en-1.json",
+      "en-2.json",
+      "en-3.json",
+      "en-4.json",
+      "en-5.json",
+      "en-6.json",
+      "en-7.json",
+      "en-8.json"
+    ]
+  }
+}
