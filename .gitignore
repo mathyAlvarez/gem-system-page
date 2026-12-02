@@ -13,6 +13,7 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
+locales-export
 *.local
 
 # Editor directories and files

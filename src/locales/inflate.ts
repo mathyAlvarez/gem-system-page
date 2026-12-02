@@ -21,11 +21,6 @@ function setPath(target: Record<string, unknown>, path: string[], value: unknown
   cursor[path[path.length - 1]] = value;
 }
 
-/** Merge flat chunk files into one map. */
-export function mergeFlatChunks(chunks: FlatMap[]): FlatMap {
-  return Object.assign({}, ...chunks);
-}
-
 /**
  * Inflate flat gemLations keys into the nested `resources[lang][namespace]` shape
  * that the docs site already uses with `useTranslation(ns)`.

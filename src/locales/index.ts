@@ -1,73 +1,23 @@
-import i18n from "i18next";
+import i18n, { type Resource, type ResourceLanguage } from "i18next";
 import LanguageDetector from "i18next-browser-languagedetector";
 import { initReactI18next } from "react-i18next";
 import keyMap from "./key-map.json";
-import manifest from "./manifest.json";
-import { inflateFlat, mergeFlatChunks, type FlatMap, type KeyMap } from "./inflate.ts";
-import type { DocsResources } from "./resources.types.ts";
-
-/**
- * Flat gemLations chunks (`es.json`, `es-1.json`, … / `en.json`, …).
- * Regenerate with `npm run locales:flatten` (max 2000 keys / 2MB per file).
- */
-const flatModules = {
-  ...import.meta.glob<FlatMap>("./es.json", { eager: true, import: "default" }),
-  ...import.meta.glob<FlatMap>("./en.json", { eager: true, import: "default" }),
-  ...import.meta.glob<FlatMap>("./es-*.json", { eager: true, import: "default" }),
-  ...import.meta.glob<FlatMap>("./en-*.json", { eager: true, import: "default" }),
-};
-
-function loadFlat(lang: "es" | "en"): FlatMap {
-  const files = (manifest.langs as Record<string, string[]>)[lang] ?? [`${lang}.json`];
-  const chunks = files.map((file) => {
-    const mod = flatModules[`./${file}`];
-    if (!mod) throw new Error(`Missing locale chunk: ${file}`);
-    return mod;
-  });
-  return mergeFlatChunks(chunks);
-}
-
-const esNested = inflateFlat(loadFlat("es"), keyMap as KeyMap);
-const enNested = inflateFlat(loadFlat("en"), keyMap as KeyMap);
+import { readInitialTranslationsCache } from "../lib/translationsCache.ts";
+import { translationsDefaultLocale } from "../services/translations.ts";
+import { inflateFlat, type FlatMap, type KeyMap } from "./inflate.ts";
 
 export const supportedLanguages = ["es", "en"] as const;
 export type SupportedLanguage = (typeof supportedLanguages)[number];
 
 export const defaultNS = "common";
 
-/** Nested resources rebuilt from flat gemLations maps (same shape as before). */
-export const resources = {
-  es: esNested as DocsResources,
-  en: enNested as DocsResources,
-};
+const typedKeyMap = keyMap as KeyMap;
 
-void i18n
-  .use(LanguageDetector)
-  .use(initReactI18next)
-  .init({
-    resources: resources as unknown as typeof resources,
-    ns: Object.keys(esNested),
-    defaultNS,
-    fallbackLng: "es",
-    supportedLngs: [...supportedLanguages],
-    nonExplicitSupportedLngs: true,
-    load: "languageOnly",
-    interpolation: { escapeValue: false },
-    detection: {
-      order: ["localStorage", "navigator", "htmlTag"],
-      lookupLocalStorage: "gem-docs-language",
-      caches: ["localStorage"],
-    },
-  });
-
-const syncHtmlLang = (language: string) => {
-  document.documentElement.lang = language;
-};
-
-syncHtmlLang(i18n.resolvedLanguage ?? "es");
-i18n.on("languageChanged", syncHtmlLang);
-
-export default i18n;
+const namespaces = [
+  ...new Set(
+    Object.keys(typedKeyMap).map((ref) => ref.slice(0, ref.indexOf(":"))),
+  ),
+].sort((a, b) => a.localeCompare(b));
 
 function ensureSupportedLocale(locale: string) {
   const current = i18n.options.supportedLngs;
@@ -79,10 +29,64 @@ function ensureSupportedLocale(locale: string) {
   ];
 }
 
-/** Apply a flat gemLations map (e.g. from GET /i18n/{lang}) onto a locale. */
+function nestedResourcesFromFlat(flat: FlatMap): ResourceLanguage {
+  return inflateFlat(flat, typedKeyMap) as ResourceLanguage;
+}
+
+/** Fuente de verdad = API Gem-lations; localStorage evita flash en la 1ª pintura. */
+const initialCache = readInitialTranslationsCache();
+const bootLocale =
+  (initialCache.translations ? initialCache.locale : null) ||
+  translationsDefaultLocale();
+const bootResources: Resource = initialCache.translations
+  ? { [bootLocale]: nestedResourcesFromFlat(initialCache.translations) }
+  : {};
+
+void i18n
+  .use(LanguageDetector)
+  .use(initReactI18next)
+  .init({
+    resources: bootResources,
+    lng: bootLocale,
+    ns: namespaces,
+    defaultNS,
+    fallbackLng: false,
+    supportedLngs: [...supportedLanguages],
+    nonExplicitSupportedLngs: true,
+    load: "languageOnly",
+    returnEmptyString: false,
+    returnNull: false,
+    parseMissingKeyHandler: (key: string) => key,
+    interpolation: { escapeValue: false },
+    detection: {
+      order: ["localStorage", "navigator", "htmlTag"],
+      lookupLocalStorage: "gem-docs-language",
+      caches: ["localStorage"],
+    },
+    react: { useSuspense: false },
+  });
+
+const syncHtmlLang = (language: string) => {
+  document.documentElement.lang = language;
+};
+
+syncHtmlLang(i18n.resolvedLanguage ?? bootLocale);
+i18n.on("languageChanged", syncHtmlLang);
+
+export default i18n;
+
+/**
+ * Aplica un mapa flat de Gem-lations (`GET /i18n/{lang}`) al locale activo.
+ * Infla al nested que usan las páginas (`useTranslation(ns)` + `t("a.b")`).
+ */
 export function applyFlatTranslations(locale: string, flat: FlatMap) {
   ensureSupportedLocale(locale);
-  const nested = inflateFlat(flat, keyMap as KeyMap);
+  const nested = nestedResourcesFromFlat(flat);
+  for (const ns of namespaces) {
+    if (i18n.hasResourceBundle(locale, ns)) {
+      i18n.removeResourceBundle(locale, ns);
+    }
+  }
   for (const [ns, bundle] of Object.entries(nested)) {
     i18n.addResourceBundle(locale, ns, bundle, true, true);
   }

@@ -56,8 +56,8 @@ export function useProjectTranslationsQuery(locale: string | null, enabled: bool
 /**
  * Hidrata i18n desde cache/API (mismo flujo que translate-page, con TanStack Query).
  * - Cache hit → aplica ya
- * - API OK → reemplaza bundle + actualiza localStorage
- * - Sin API key → no fetch (quedan los locales bundleados)
+ * - API OK → reemplaza recursos + actualiza localStorage
+ * - Sin API key → solo cache (no hay traducciones bundleadas)
  */
 export function useProjectTranslations() {
   const apiEnabled = hasTranslationsApiKey();
