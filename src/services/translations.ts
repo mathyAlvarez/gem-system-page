@@ -27,10 +27,18 @@ type PublicBaseResponse = {
 };
 
 export function translationsBaseUrl() {
-  const raw =
-    import.meta.env.VITE_TRANSLATIONS_API_URL_BASE ??
-    "http://127.0.0.1:8000/api/v1/i18n";
-  return String(raw).trim().replace(/\/$/, "");
+  const raw = import.meta.env.VITE_TRANSLATIONS_API_URL_BASE;
+  if (!raw?.trim()) {
+    throw new Error("Falta VITE_TRANSLATIONS_API_URL_BASE");
+  }
+  const base = String(raw).trim().replace(/\/$/, "");
+  // Relative base is only valid with the Vite proxy in local.
+  if (!import.meta.env.DEV && base.startsWith("/")) {
+    throw new Error(
+      "VITE_TRANSLATIONS_API_URL_BASE must be an absolute URL in production",
+    );
+  }
+  return base;
 }
 
 export function translationsApiKey() {

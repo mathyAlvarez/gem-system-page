@@ -27,3 +27,4 @@ locales-export
 *.sln
 *.sw?
 .env
+.env.*
