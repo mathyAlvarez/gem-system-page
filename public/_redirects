@@ -1,0 +1,2 @@
+# Cloudflare Pages — SPA fallback (existing /assets/* files win first).
+/*    /index.html   200

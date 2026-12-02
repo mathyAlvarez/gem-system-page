@@ -1,3 +1,5 @@
+import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 import { fileURLToPath, URL } from "node:url";
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
@@ -31,7 +33,27 @@ export default defineConfig(({ mode }) => {
   ).replace(/\/$/, "");
 
   return {
-    plugins: [react(), tailwindcss()],
+    base: "/",
+    plugins: [
+      react(),
+      tailwindcss(),
+      {
+        // Rolldown may emit __vite__mapDeps as "assets/..." (no leading slash).
+        // On deep SPA routes that becomes /system/assets/... → HTML MIME error on CF Pages.
+        name: "absolute-mapdeps-paths",
+        apply: "build",
+        closeBundle() {
+          const dir = join(process.cwd(), "dist", "assets");
+          for (const file of readdirSync(dir)) {
+            if (!file.endsWith(".js")) continue;
+            const path = join(dir, file);
+            const code = readFileSync(path, "utf8");
+            if (!code.includes('"assets/')) continue;
+            writeFileSync(path, code.replaceAll('"assets/', '"/assets/'));
+          }
+        },
+      },
+    ],
     resolve: {
       alias: {
         "@": fileURLToPath(new URL("./src", import.meta.url)),
@@ -71,4 +93,5 @@ export default defineConfig(({ mode }) => {
     },
   };
 });
+
 
