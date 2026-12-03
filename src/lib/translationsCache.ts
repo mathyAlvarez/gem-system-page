@@ -6,7 +6,8 @@ import {
 
 const LOCALE_KEY = "gem-docs-translations-locale";
 const LANGUAGES_KEY = "gem-docs-translations-languages";
-const translationsKey = (locale: string) => `gem-docs-translations-map_${locale}`;
+
+const translationsKey = (locale: string) => `gem-docs-translations-map_v2_${locale}`;
 
 export function readCachedLocale(): string | null {
   try {

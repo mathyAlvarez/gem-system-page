@@ -81,7 +81,11 @@ export function useProjectTranslations() {
     () => initial.translations,
   );
 
+  // Only seed RQ with a map that belongs to the active locale (never cross-locale).
   const cachedForLocale = locale ? readCachedTranslations(locale) : null;
+  const initialMapForLocale =
+    cachedForLocale ??
+    (locale && locale === initial.locale ? initial.translations : null);
 
   const languagesQuery = useProjectLanguagesQuery(
     apiEnabled,
@@ -97,11 +101,13 @@ export function useProjectTranslations() {
   const translationsQuery = useProjectTranslationsQuery(
     locale,
     apiEnabled && languagesSettled,
-    cachedForLocale ?? initial.translations,
+    initialMapForLocale,
   );
 
   const languages = languagesQuery.data ?? initial.languages ?? [];
-  const appliedRef = useRef<string | null>(null);
+  const appliedRef = useRef<{ locale: string; map: TranslationMapFlat } | null>(
+    null,
+  );
 
   useEffect(() => {
     if (!languagesQuery.data?.length) return;
@@ -115,9 +121,14 @@ export function useProjectTranslations() {
   useEffect(() => {
     const map = translationsQuery.data;
     if (!locale || !map) return;
-    const token = `${locale}:${Object.keys(map).length}`;
-    if (appliedRef.current === token) return;
-    appliedRef.current = token;
+    // Identity check: same key-count across locales used to skip the real fetch.
+    if (
+      appliedRef.current?.locale === locale &&
+      appliedRef.current?.map === map
+    ) {
+      return;
+    }
+    appliedRef.current = { locale, map };
 
     void applyFlatTranslations(locale, map).then(() => {
       writeCachedTranslations(locale, map);
@@ -131,7 +142,7 @@ export function useProjectTranslations() {
     if (!value) return;
     setLocaleState(value);
     writeCachedLocale(value);
-    void i18n.changeLanguage(value);
+    // changeLanguage runs in applyFlatTranslations once that locale's map is ready.
   }, []);
 
   return {
